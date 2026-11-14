@@ -98,6 +98,8 @@ alias ....='cd ../../..'
 # Tools
 n() { if (( $# == 0 )); then command nvim .; else command nvim "$@"; fi }
 alias d=docker
+# vencord-fix = re-patch Vencord into Discord after an update undid it (restarts Discord)
+alias vencord-fix='~/vencord/setup.sh patch'
 # c = claude (cld wrapper if installed)
 command -v cld >/dev/null && alias c=cld || alias c=claude
 # t [session] = attach (to named session if given), else new "Work"
