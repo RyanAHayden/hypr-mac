@@ -3299,6 +3299,30 @@
                         ]
                     },
                     {
+                        "description": "fn+caps_lock -> caps lock (caps lock alone is ctrl)",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "caps_lock",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "fn"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "caps_lock"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "Back/forward on alt+[ / alt+] outside terminals (super+[ / ] do nothing)",
                         "manipulators": [
                             {
