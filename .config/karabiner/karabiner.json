@@ -2154,12 +2154,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/bind-repeat start '~/.local/bin/wmctl ws focus prev'"
-                                    }
-                                ],
-                                "to_after_key_up": [
-                                    {
-                                        "shell_command": "~/.local/bin/bind-repeat stop"
+                                        "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl ws focus prev"
                                     }
                                 ]
                             },
@@ -2175,12 +2170,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/bind-repeat start '~/.local/bin/wmctl ws focus next'"
-                                    }
-                                ],
-                                "to_after_key_up": [
-                                    {
-                                        "shell_command": "~/.local/bin/bind-repeat stop"
+                                        "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl ws focus next"
                                     }
                                 ]
                             },
@@ -2197,12 +2187,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/bind-repeat start '~/.local/bin/wmctl ws move prev'"
-                                    }
-                                ],
-                                "to_after_key_up": [
-                                    {
-                                        "shell_command": "~/.local/bin/bind-repeat stop"
+                                        "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl ws move prev"
                                     }
                                 ]
                             },
@@ -2219,12 +2204,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/bind-repeat start '~/.local/bin/wmctl ws move next'"
-                                    }
-                                ],
-                                "to_after_key_up": [
-                                    {
-                                        "shell_command": "~/.local/bin/bind-repeat stop"
+                                        "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl ws move next"
                                     }
                                 ]
                             },
