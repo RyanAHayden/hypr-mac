@@ -158,6 +158,8 @@ for d in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultit
 	defaults write $d TrackpadFourFingerHorizSwipeGesture -int 2
 	defaults write $d TrackpadFourFingerVertSwipeGesture -int 0
 done
+# Look up & data detectors off: a Force Click doesn't pop up the dictionary (three-finger tap is already middle click)
+defaults write -g com.apple.trackpad.forceClick -bool false
 defaults write com.apple.dock showMissionControlGestureEnabled -bool false
 defaults write com.apple.dock showAppExposeGestureEnabled -bool false
 defaults write art.ginzburg.MiddleClick fingers -int 3
