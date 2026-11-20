@@ -800,7 +800,10 @@ final class Binds {
 
 	func cycle(_ dir: String) {
 		guard let space = one(["--spaces", "--space"])?["id"] as? Int else { return }
-		let all = list(["--windows", "--space"]).filter { flag($0, "is-visible") && !flag($0, "is-minimized") && !flag($0, "is-hidden") }
+		// AXSystemDialog windows are overlays (Claude.app's popup), not something to land on
+		let all = list(["--windows", "--space"]).filter {
+			flag($0, "is-visible") && !flag($0, "is-minimized") && !flag($0, "is-hidden") && $0["subrole"] as? String != "AXSystemDialog"
+		}
 		let framed: [(frame: CGRect, id: Int)] = all.compactMap { w in
 			guard let f = frame(w), let id = w["id"] as? Int else { return nil }
 			return (f, id)
