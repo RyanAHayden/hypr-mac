@@ -889,7 +889,7 @@ final class Binds {
 		guard let pid = target()?["pid"] as? Int, let app = NSRunningApplication(processIdentifier: pid_t(pid)) else { return }
 		switch app.bundleIdentifier {
 		case "com.apple.finder": return // Finder has no Quit (Cmd+Q does nothing there); keep it that way
-		case "com.mitchellh.ghostty": close() // one Ghostty runs every terminal (.local/bin/term): quit just this one
+		case "net.kovidgoyal.kitty", "com.mitchellh.ghostty": close() // one kitty runs every terminal (.local/bin/term): quit just this one
 		default:
 			focuser.closedAt = Date()
 			quietCrash(Int(app.processIdentifier))

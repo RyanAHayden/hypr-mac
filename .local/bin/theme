@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Omarchy themes on macOS: Ghostty, nvim, the window border and light/dark mode follow the current one.
+# Omarchy themes on macOS: kitty, Ghostty, nvim, the window border and light/dark mode follow the current one.
 #   theme list [--json]    installed themes (Raycast's Switch Theme lists them)
 #   theme current
 #   theme set NAME
@@ -15,7 +15,8 @@
 #   theme update           pull Omarchy's themes and every cloned one, then re-set the current theme
 # Themes are ~/.config/omarchy/themes (clones, and hypr-mac's themes/ linked in by setup), then Omarchy's own.
 # A theme's colors.toml (or, for older themes, its ghostty.conf) resolves the way Omarchy's omarchy-theme-color does.
-# Set writes ~/.local/state/theme: ghostty.conf (Ghostty's config includes it; SIGUSR2 reloads it), neovim.lua (linked
+# Set writes ~/.local/state/theme: kitty.conf and ghostty.conf (each terminal's config includes its own; SIGUSR1 and
+# SIGUSR2 reload them), neovim.lua (linked
 # as nvim's lua/plugins/theme.lua, which lazy's change detection reloads), border (bordersrc), border-zoom
 # (yabai-helper, for a zoomed window) and mode.
 # The wallpaper is the theme's first backgrounds/ image, or yours for a theme without one (hypr-mac's): whatever was
@@ -155,6 +156,17 @@ selection-foreground = ${C[selection_foreground]}"
 	for i in {0..15}; do print -r -- "palette = $i=${C[color$i]}"; done
 }
 
+# the same colours for kitty, which no theme ships a file for
+gen_kitty() {
+	print -r -- "background ${C[background]}
+foreground ${C[foreground]}
+cursor ${C[bright_foreground]}
+selection_background ${C[selection_background]}
+selection_foreground ${C[selection_foreground]}"
+	local i
+	for i in {0..15}; do print -r -- "color$i ${C[color$i]}"; done
+}
+
 gen_nvim() {
 	local k out=""
 	for k in bg:background dark_bg:dark_background darker_bg:darker_background lighter_bg:lighter_background \
@@ -204,6 +216,7 @@ cmd_set() {
 	mkdir -p $STATE
 	tmp=$(mktemp -d $STATE/.new.XXXXXX) || exit 1
 	if [[ -f $dir/ghostty.conf ]]; then cp $dir/ghostty.conf $tmp/; else gen_ghostty >$tmp/ghostty.conf; fi
+	gen_kitty >$tmp/kitty.conf
 	if [[ -f $dir/neovim.lua ]]; then cp $dir/neovim.lua $tmp/; else gen_nvim >$tmp/neovim.lua; fi
 	print -r -- $border >$tmp/border
 	print -r -- $zoom >$tmp/border-zoom
@@ -213,6 +226,7 @@ cmd_set() {
 	for f in $tmp/*; do mv -f $f $STATE/; done
 	rmdir $tmp
 
+	pkill -USR1 -x kitty
 	pkill -USR2 -x ghostty
 	# lua/plugins is linked into ~/nvim, where theme.lua is gitignored
 	[[ -d ${NVIM_THEME:h} && ! -L $NVIM_THEME ]] && ln -sfn $STATE/neovim.lua $NVIM_THEME

@@ -12,13 +12,13 @@ My [Omarchy](https://omarchy.org) setup, rebuilt on macOS: the same keys, worksp
   left of the notch while focus lock is on and a cup while the Mac is kept awake
 
   ![Workspace bar: S, 1-5 and the current workspace highlighted](media/workspace-bar.png)
-- **Omarchy themes**: Ghostty, nvim, the window border and light/dark mode switch together from Raycast, and
+- **Omarchy themes**: kitty, nvim, the window border and light/dark mode switch together from Raycast, and
   themes install from git like `omarchy theme install`
 - **Linux-style keys** via Karabiner: Caps Lock is Ctrl, and Ctrl+C/V/S work in GUI apps
 - **One command**: `./setup.sh` installs everything, stows the configs into `~`, applies the macOS settings and,
   with SIP off, grants every permission up front, so nothing prompts
 
-Built from yabai, JankyBorders, Karabiner-Elements, Ghostty, LazyVim and zsh. Everything is a plain config
+Built from yabai, JankyBorders, Karabiner-Elements, kitty, LazyVim and zsh. Everything is a plain config
 file stowed into `~`. Older setups are in git history.
 
 ## Setup
@@ -31,7 +31,7 @@ file stowed into `~`. Older setups are in git history.
    nvram boot-args=-arm64e_preview_abi
    ```
 
-   Reboot. With SIP off, setup writes every privacy permission straight into the TCC databases (Ghostty/Terminal
+   Reboot. With SIP off, setup writes every privacy permission straight into the TCC databases (kitty/Terminal
    get everything, plus yabai, AltTab, MiddleClick, Karabiner and scripting System Events), so you don't
    click through Allow prompts. It also disables `systemstatusd` (the purple/orange privacy dots), adds a sudoers
    rule so yabai loads its scripting addition (instant Space switching, Space creation, swapping, opacity), and
@@ -43,9 +43,9 @@ file stowed into `~`. Older setups are in git history.
    install minor updates by hand from Software Update ("Other updates" lists same-major ones).
 3. Approve Karabiner-Elements' driver (General > Login Items & Extensions) and log out/in. With SIP on you also
    have to do the rest by hand: grant Accessibility (yabai, Karabiner-Console-User-Server, AltTab, MiddleClick), Input Monitoring
-   (Karabiner-Core-Service), give Ghostty and Terminal every Privacy & Security permission (Full Disk Access,
+   (Karabiner-Core-Service), give kitty and Terminal every Privacy & Security permission (Full Disk Access,
    Accessibility, Input Monitoring, Screen Recording, App Management, Developer Tools), re-run setup.sh from
-   Ghostty (silences AltTab's monthly screen recording prompt) and add 11 Desktops in Mission Control.
+   kitty (silences AltTab's monthly screen recording prompt) and add 11 Desktops in Mission Control.
 
 ## Keys (Cmd = SUPER, Cmd+Option = SUPER+ALT)
 
@@ -79,7 +79,7 @@ the clipboard) and Spotlight's Cmd+Space goes to Raycast. Full list: `.config/bi
 
 | Key | Action |
 |---|---|
-| Cmd+Return / Cmd+Option+Return | Ghostty / Ghostty in tmux `Work` |
+| Cmd+Return / Cmd+Option+Return | kitty / kitty in tmux `Work` |
 | Cmd+Space | Raycast (its own hotkey, so it toggles) |
 | Cmd+Tab / Cmd+Shift+Tab | AltTab (window switcher with previews), replacing the macOS app switcher. While it's open (a Karabiner rule, like the Linux switcher): Esc cancels, H/J/K/L move (as arrow keys), W closes / S or M minimizes (or restores) the selected window without leaving the switcher, / searches |
 | Cmd+Shift+B / Return / Option+B | Zen / blank window / private window |
@@ -87,7 +87,7 @@ the clipboard) and Spotlight's Cmd+Space goes to Raycast. Full list: `.config/bi
 | Ctrl+Shift+Escape, Cmd+Ctrl+T | Activity Monitor (task manager) |
 | Cmd+Shift+C, M, / | Discord, Spotify, KeePassXC, on the scratchpad (their windows always open there) |
 | Cmd+Option+Space | macOS Dictation (setup gives it a hidden F19 shortcut) |
-| Cmd+W / Cmd+Shift+W / Cmd+Q | close / force kill / quit the app (in Ghostty, which runs every terminal window, just closes this one) |
+| Cmd+W / Cmd+Shift+W / Cmd+Q | close / force kill / quit the app (in kitty, which runs every terminal window, just closes this one) |
 | Cmd+M / Cmd+Option+M | minimize (instant: parked on hidden Space 12) / bring back the latest |
 | Cmd+H/J/K/L, Shift+H/J/K/L | focus / move (warp) |
 | Cmd+1..0, Shift+1..0 | Space / move window to Space |
@@ -98,7 +98,7 @@ the clipboard) and Spotlight's Cmd+Space goes to Raycast. Full list: `.config/bi
 | Cmd+Ctrl+F | tiled fullscreen (fill its split only) |
 | Cmd+Option+F | native macOS fullscreen. Its Desktop belongs to the workspace it came from (`.local/bin/fs-origin`): "F" right after it in the bar, Cmd+A/D cycle through it there, and that workspace's number reaches it (when it has no other windows, or press it again) |
 | Cmd+-/= (+Shift, +Option, +Ctrl) | resize width (Shift: height; Option: a little, Ctrl: a lot) |
-| Cmd+Backspace | focused window fully opaque on/off, like Omarchy (unfocused windows are see-through, and the apps in `.config/yabai/see-through` - Ghostty, Finder... - slightly while focused too) |
+| Cmd+Backspace | focused window fully opaque on/off, like Omarchy (unfocused windows are see-through, and the apps in `.config/yabai/see-through` - kitty, Finder... - slightly while focused too) |
 | Option+Backspace / Shift+Option+Backspace | unfocused windows more / less see-through |
 | Cmd+Shift+Backspace | toggle gaps and borders on every Space |
 | Cmd+Option+L / Shift+Option+L | cycle Space layout bsp -> stack -> float / back |
@@ -115,7 +115,7 @@ the clipboard) and Spotlight's Cmd+Space goes to Raycast. Full list: `.config/bi
 | Cmd+Ctrl+V / Cmd+Ctrl+E | Raycast clipboard history / emoji picker |
 | Cmd+Ctrl+Shift+Space | theme picker (Raycast "Switch Theme", see Themes) |
 | Cmd+Ctrl+Space | next wallpaper in the theme (Raycast "Set Wallpaper" picks from a grid) |
-| Opening a text/code file | nvim in a new Ghostty window (`.local/bin/term`: new windows come from the running Ghostty, not a new instance each) (setup makes `~/Applications/Nvim.app` the default with duti; never TextEdit, except RTF) |
+| Opening a text/code file | nvim in a new kitty window (`.local/bin/term`: new windows come from the running kitty, not a new instance each) (setup makes `~/Applications/Nvim.app` the default with duti; never TextEdit, except RTF) |
 | Raycast "Create App Shortcut" | makes `~/Applications/<Name>.app` that opens a file/folder/URL or runs a shell command, launchable from Raycast |
 | Cmd+Ctrl+B / W / P | Bluetooth / Wi-Fi / Battery menu from the menu bar |
 | Cmd+Ctrl+N | toggle Night Shift (`.local/src/night-shift.swift`) |
@@ -140,7 +140,7 @@ the clipboard) and Spotlight's Cmd+Space goes to Raycast. Full list: `.config/bi
 
 Focused windows are fully opaque and unfocused ones fade (needs the scripting addition). Where to change it:
 
-- **Apps that stay slightly see-through while focused**: `.config/yabai/see-through`, one app per line (Ghostty,
+- **Apps that stay slightly see-through while focused**: `.config/yabai/see-through`, one app per line (kitty,
   Terminal, Finder, Obsidian, VS Code, Discord, Spotify). Read on every focus change, so edits apply right away. An
   app's name: focus it and run `yabai -m query --windows --window | jq -r .app`
 - **How see-through unfocused windows are** (0.8): `normal_window_opacity` in `.config/yabai/yabairc`, or
@@ -155,7 +155,8 @@ Omarchy themes work as they are. `.local/bin/theme` (`theme list | current | set
 update`) reads a theme's `colors.toml` the way Omarchy does, and the Raycast extension in `raycast-extension` ("Switch
 Theme", "Install Theme"; setup imports it) is its picker. Setting a theme:
 
-- Ghostty: `~/.local/state/theme/ghostty.conf`, which Ghostty's config includes, reloaded live (SIGUSR2)
+- kitty: `~/.local/state/theme/kitty.conf`, which kitty's config includes, reloaded live (SIGUSR1); Ghostty gets
+  `ghostty.conf` the same way (SIGUSR2), if you'd rather use it
 - nvim: `~/.local/state/theme/neovim.lua`, linked in as `lua/plugins/theme.lua` and hot-reloaded like on Omarchy
   (the theme's own file, or aether in its colours)
 - window border (JankyBorders): the theme's accent. A zoomed window (Cmd+F) gets the theme's blue instead, or its
@@ -170,7 +171,7 @@ Theme", "Install Theme"; setup imports it) is its picker. Setting a theme:
 - picking another of the theme's wallpapers: `theme wallpaper next` (Cmd+Ctrl+Space), `theme wallpaper set FILE`, or
   Raycast's "Set Wallpaper" grid, which lists yours (everything in `~/Pictures/Wallpapers`) below the theme's. The pick sticks
   when that theme is set again
-- tmux, btop, bat and the prompt use the terminal's 16 colours, so they follow Ghostty
+- tmux, btop, bat and the prompt use the terminal's 16 colours, so they follow kitty
 
 Themes: clones in `~/.config/omarchy/themes` (`theme install` or `omarchy-theme-install`, which take the
 line omarchy.org shows as it is), Omarchy's own (a sparse checkout of its repo in
@@ -212,7 +213,7 @@ workspace keys do nothing, and alt-tab won't jump to other Spaces.
 macOS's "X quit unexpectedly" dialog is off (`CrashReporter DialogType none`). Instead, `crash-notify`
 (`.local/src/crash-notify.swift`, built into `~/.local/share/crash-notify/CrashNotify.app`, run by the
 `com.ryha.crash-notify` LaunchAgent) watches `~/Library/Logs/DiagnosticReports` and posts a notification for each
-app crash. Clicking it opens Ghostty with `cld` in `~/.cache/crashes`, asked to explain the crash report and the
+app crash. Clicking it opens kitty with `cld` in `~/.cache/crashes`, asked to explain the crash report and the
 process's last 5 minutes of log (saved there when it crashed). Apps you close with SUPER+W, SUPER+Shift+W or SUPER+Q
 are marked by yabai-helper first (`~/.cache/quiet-crash`), so the ones that crash on their way out (KeePassXC) stay silent.
 

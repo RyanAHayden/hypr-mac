@@ -1,5 +1,5 @@
 // Crash notifications like Omarchy's: macOS's "X quit unexpectedly" dialog is off (setup.sh sets CrashReporter
-// DialogType none), and this posts a notification for each new crash report instead. Clicking it opens Ghostty with
+// DialogType none), and this posts a notification for each new crash report instead. Clicking it opens kitty with
 // Claude (cld) on the report and the app's last few minutes of log. Crashes from a deliberate close (SUPER+W, SUPER+Shift+W,
 // SUPER+Q: yabai-helper marks the pid in ~/.cache/quiet-crash) are skipped. Runs as a LaunchAgent; setup.sh builds it
 // into ~/.local/share/crash-notify/CrashNotify.app, since notifications need an app bundle.

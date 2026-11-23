@@ -1,30 +1,19 @@
 #!/usr/bin/env bash
-# term [--cwd DIR] [command args...]: a new Ghostty window running the command, or the shell. One Ghostty runs every
-# window: when it's up, its AppleScript opens the window (open -na started a whole new Ghostty per window, ~125 MB each and
-# a cold start); when it isn't, it's launched with the command. Tells yabai-helper a window is coming, so focus going
-# to Ghostty isn't taken for an alt-tab. Binds, crash-notify and the Nvim app (setup.sh) use it.
+# term [--cwd DIR] [command args...]: a new kitty window running the command, or the shell. One kitty runs every
+# window (--single-instance: when it's up, it opens the window and this one exits, rather than a whole new kitty per
+# window and a cold start); when it isn't, it's launched with the command. Tells yabai-helper a window is coming, so
+# focus going to kitty isn't taken for an alt-tab. Binds, crash-notify and the Nvim app (setup.sh) use it.
 cwd=
 [ "$1" = --cwd ] && { cwd=$2; shift 2; }
-# Ghostty runs a command with launchd's bare PATH (no Homebrew, so LazyVim left out SPACE g g without lazygit);
+# kitty runs a command with launchd's bare PATH (no Homebrew, so LazyVim left out SPACE g g without lazygit);
 # run it through a login + interactive zsh so it gets the same PATH as a shell window
 [ $# -gt 0 ] && set -- /bin/zsh -lic 'exec "$@"' zsh "$@"
-cmd=
-[ $# -gt 0 ] && cmd=$(printf '%q ' "$@")
 ~/.local/bin/wmctl opening 2>/dev/null
-if pgrep -xq ghostty; then
-	exec osascript - "$cmd" "$cwd" >/dev/null <<'AS'
-on run argv
-	tell application "Ghostty"
-		set c to new surface configuration
-		if item 1 of argv is not "" then set command of c to item 1 of argv
-		if item 2 of argv is not "" then set initial working directory of c to item 2 of argv
-		new window with configuration c
-		activate
-	end tell
-end run
-AS
+args=(--single-instance --directory "${cwd:-$HOME}")
+if pgrep -xq kitty; then
+	# in the background: a kitty started without --single-instance (from the Dock) doesn't take the window, and this
+	# one then stays up as the kitty that does
+	/Applications/kitty.app/Contents/MacOS/kitty "${args[@]}" "$@" >/dev/null 2>&1 &
+	exit
 fi
-args=()
-[ -n "$cwd" ] && args+=("--working-directory=$cwd")
-[ $# -gt 0 ] && args+=(-e "$@")
-exec open -na Ghostty --args "${args[@]}"
+exec open -na kitty --args "${args[@]}" "$@"

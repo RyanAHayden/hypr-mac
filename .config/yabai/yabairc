@@ -72,7 +72,7 @@ if [ -n "$sa" ]; then
     defaults write -g AppleSpacesSwitchOnActivate -bool false
     killall Dock   # dock_did_restart reloads the SA
   fi
-  # Focused windows opaque, unfocused ones see-through. Apps in ~/.config/yabai/see-through (Ghostty, Finder...) stay
+  # Focused windows opaque, unfocused ones see-through. Apps in ~/.config/yabai/see-through (kitty, Finder...) stay
   # slightly see-through while focused too (yabai-helper). Option+Backspace adjusts unfocused; SUPER+Backspace makes
   # one fully opaque, focused or not (window-opacity)
   yabai -m config window_opacity on active_window_opacity 1.0 normal_window_opacity 0.8

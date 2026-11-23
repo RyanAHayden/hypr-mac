@@ -28,7 +28,7 @@ fi
 brew trust --formula felixkratz/formulae/borders
 # LazyVim :checkhealth deps (search/explorer, lazygit, parser builds, snacks image/PDF/LaTeX previews)
 brew install fd fzf lazygit tree-sitter-cli imagemagick ghostscript tectonic
-brew install --cask ghostty raycast keepassxc font-jetbrains-mono-nerd-font spotify discord alt-tab middleclick
+brew install --cask kitty ghostty raycast keepassxc font-jetbrains-mono-nerd-font spotify discord alt-tab middleclick
 brew install --cask karabiner-elements
 # node builds the Raycast extension (npm ci below); setup opens Tailscale at login
 brew install node
@@ -428,7 +428,7 @@ else
 fi
 defaults -currentHost write com.apple.Spotlight MenuItemHidden -int 1
 killall Dock SystemUIServer 2>/dev/null || true
-# SIP off (see README): grant Ghostty/Terminal every permission in the TCC databases, drop the privacy
+# SIP off (see README): grant kitty/Ghostty/Terminal every permission in the TCC databases, drop the privacy
 # indicator dots (systemstatusd draws them), and let yabai load its scripting addition without a password
 sip_off=false
 csrutil status | grep -q disabled && sip_off=true
@@ -449,7 +449,7 @@ if $sip_off; then
 	}
 	sysdb="/Library/Application Support/com.apple.TCC/TCC.db"
 	userdb="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
-	for app in "com.mitchellh.ghostty:/Applications/Ghostty.app" "com.apple.Terminal:/System/Applications/Utilities/Terminal.app"; do
+	for app in "net.kovidgoyal.kitty:/Applications/kitty.app" "com.mitchellh.ghostty:/Applications/Ghostty.app" "com.apple.Terminal:/System/Applications/Utilities/Terminal.app"; do
 		id=${app%%:*} path=${app#*:}
 		for svc in SystemPolicyAllFiles Accessibility ListenEvent PostEvent ScreenCapture SystemPolicyAppBundles DeveloperTool; do
 			tcc_grant "$sysdb" "kTCCService$svc" "$id" "$path"
@@ -464,8 +464,7 @@ if $sip_off; then
 	yabai_bin=$(readlink -f "$(command -v yabai)")
 	tcc_grant "$sysdb" kTCCServiceAccessibility "$yabai_bin" "$yabai_bin" 1
 	# binds run from Karabiner-Console-User-Server, so it's what macOS asks about: Accessibility (menu-extra and
-	# notifications, power-menu's key tap), posting keys (notifications) and scripting System Events, Finder and Ghostty
-	# (term opens its windows)
+	# notifications, power-menu's key tap), posting keys (notifications) and scripting System Events and Finder
 	kcus=org.pqrs.Karabiner-Console-User-Server
 	kcus_app="/Library/Application Support/org.pqrs/Karabiner-Elements/Karabiner-Console-User-Server.app"
 	for svc in Accessibility PostEvent; do
@@ -473,9 +472,6 @@ if $sip_off; then
 	done
 	tcc_automation $kcus "$kcus_app"
 	tcc_automation $kcus "$kcus_app" 0 com.apple.finder /System/Library/CoreServices/Finder.app
-	tcc_automation $kcus "$kcus_app" 0 com.mitchellh.ghostty /Applications/Ghostty.app
-	# crash-notify opens its Ghostty window through term too (the Nvim app, built further down, asks once)
-	tcc_automation com.ryha.crash-notify ~/.local/share/crash-notify/CrashNotify.app 0 com.mitchellh.ghostty /Applications/Ghostty.app
 	# Raycast runs the theme script (Switch Theme), whose osascript flips dark/light mode through System Events, and
 	# Set Wallpaper's Add Wallpaper Image reads the Finder selection
 	tcc_automation com.raycast.macos /Applications/Raycast.app
@@ -520,7 +516,7 @@ defaults write ~/Library/Group\ Containers/group.com.apple.replayd/ScreenCapture
 	/Applications/AltTab.app/Contents/MacOS/AltTab -date "3024-01-01 00:00:00 +0000" 2>/dev/null ||
 	echo "  (couldn't silence AltTab's screen recording prompt - give the terminal Full Disk Access and re-run)"
 
-# list Terminal under Privacy & Security > Developer Tools (Ghostty is added there with the + button)
+# list Terminal under Privacy & Security > Developer Tools (kitty is added there with the + button)
 spctl developer-mode enable-terminal 2>/dev/null || true
 
 echo "==> services and login items"
@@ -545,7 +541,7 @@ brew services start syncthing
 # "Fix Keyboard" app (Raycast/Spotlight): runs ~/.local/bin/fixkeys to reapply the binds and restart Karabiner
 mkdir -p ~/Applications
 osacompile -o ~/Applications/Fix\ Keyboard.app -e "do shell script \"$HOME/.local/bin/fixkeys\"" 2>/dev/null
-# "Nvim" app (~/Applications): opens files in nvim in a new Ghostty window (.local/bin/term); the default for text and code files, so
+# "Nvim" app (~/Applications): opens files in nvim in a new kitty window (.local/bin/term); the default for text and code files, so
 # Finder, `open` and Raycast never use TextEdit (RTF still opens in TextEdit)
 osacompile -o ~/Applications/Nvim.app -e "on open fs
 	set args to \"\"
@@ -629,9 +625,9 @@ Manual steps:
   1. Privacy & Security > Accessibility: allow yabai, Karabiner-Console-User-Server (it runs the binds), AltTab,
      MiddleClick (+ Screen Recording for AltTab), then: yabai --restart-service
      SIP on only (with SIP off setup grants these and makes the Desktops itself):
-     Ghostty and Terminal get everything, so nothing run in them prompts: turn both on in Full Disk Access
+     kitty and Terminal get everything, so nothing run in them prompts: turn both on in Full Disk Access
      (covers "access data from other apps"), Accessibility, Input Monitoring, Screen & System Audio Recording,
-     App Management and Developer Tools; then re-run this script from Ghostty so the AltTab fix above is written
+     App Management and Developer Tools; then re-run this script from kitty so the AltTab fix above is written
   2. Open Karabiner-Elements: allow its driver extension (General > Login Items & Extensions) and Input Monitoring
      for Karabiner-Core-Service (SIP off: done above). Until then no binds, Ctrl shortcuts or Caps Lock -> Ctrl
   3. SIP on only: Mission Control (open -a "Mission Control"): add Desktops until there are 12 (11 = scratchpad, 12 = SUPER+M parking)
