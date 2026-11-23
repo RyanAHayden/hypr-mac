@@ -2,7 +2,6 @@
 # the next one). Every other focused window is fully opaque; unfocused windows all fade (yabairc). One app per line,
 # as yabai names it: yabai -m query --windows --window | jq -r .app
 kitty
-Ghostty
 Terminal
 Finder
 Obsidian

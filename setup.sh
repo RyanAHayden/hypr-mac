@@ -428,7 +428,7 @@ else
 fi
 defaults -currentHost write com.apple.Spotlight MenuItemHidden -int 1
 killall Dock SystemUIServer 2>/dev/null || true
-# SIP off (see README): grant kitty/Ghostty/Terminal every permission in the TCC databases, drop the privacy
+# SIP off (see README): grant kitty/Terminal every permission in the TCC databases, drop the privacy
 # indicator dots (systemstatusd draws them), and let yabai load its scripting addition without a password
 sip_off=false
 csrutil status | grep -q disabled && sip_off=true
@@ -449,9 +449,8 @@ if $sip_off; then
 	}
 	sysdb="/Library/Application Support/com.apple.TCC/TCC.db"
 	userdb="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
-	for app in "net.kovidgoyal.kitty:/Applications/kitty.app" "com.mitchellh.ghostty:/Applications/Ghostty.app" "com.apple.Terminal:/System/Applications/Utilities/Terminal.app"; do
+	for app in "net.kovidgoyal.kitty:/Applications/kitty.app" "com.apple.Terminal:/System/Applications/Utilities/Terminal.app"; do
 		id=${app%%:*} path=${app#*:}
-		[ -e "$path" ] || continue # Ghostty: not installed by setup, granted if you added it yourself
 		for svc in SystemPolicyAllFiles Accessibility ListenEvent PostEvent ScreenCapture SystemPolicyAppBundles DeveloperTool; do
 			tcc_grant "$sysdb" "kTCCService$svc" "$id" "$path"
 		done

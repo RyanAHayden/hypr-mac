@@ -10,7 +10,7 @@
     {
       "name": "switch-theme",
       "title": "Switch Theme",
-      "description": "Pick an installed Omarchy theme for Ghostty, nvim, the window border and light/dark mode",
+      "description": "Pick an installed Omarchy theme for kitty, nvim, the window border and light/dark mode",
       "mode": "view"
     },
     {

@@ -153,7 +153,7 @@ lip() { pgrep -lf "ssh.*-L [0-9]+:localhost:[0-9]+" || echo "No active forwards"
 
 # ssh: clean up terminal modes a dropped remote tmux/nvim left armed, and reconnect
 # interactive sessions that drop after being up 30s+ (Omarchy's ssh-reconnect). TERM=xterm-256color, not
-# xterm-kitty or xterm-ghostty: servers rarely have their terminfo (Ghostty's own ssh wrapper is off, config.ghostty)
+# xterm-kitty or xterm-ghostty: servers rarely have their terminfo
 ssh() {
 	local rc started=$SECONDS
 	TERM=${TERM/#xterm-(kitty|ghostty)/xterm-256color} command ssh "$@"
