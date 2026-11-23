@@ -28,7 +28,7 @@ fi
 brew trust --formula felixkratz/formulae/borders
 # LazyVim :checkhealth deps (search/explorer, lazygit, parser builds, snacks image/PDF/LaTeX previews)
 brew install fd fzf lazygit tree-sitter-cli imagemagick ghostscript tectonic
-brew install --cask kitty ghostty raycast keepassxc font-jetbrains-mono-nerd-font spotify discord alt-tab middleclick
+brew install --cask kitty raycast keepassxc font-jetbrains-mono-nerd-font spotify discord alt-tab middleclick
 brew install --cask karabiner-elements
 # node builds the Raycast extension (npm ci below); setup opens Tailscale at login
 brew install node
@@ -451,6 +451,7 @@ if $sip_off; then
 	userdb="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
 	for app in "net.kovidgoyal.kitty:/Applications/kitty.app" "com.mitchellh.ghostty:/Applications/Ghostty.app" "com.apple.Terminal:/System/Applications/Utilities/Terminal.app"; do
 		id=${app%%:*} path=${app#*:}
+		[ -e "$path" ] || continue # Ghostty: not installed by setup, granted if you added it yourself
 		for svc in SystemPolicyAllFiles Accessibility ListenEvent PostEvent ScreenCapture SystemPolicyAppBundles DeveloperTool; do
 			tcc_grant "$sysdb" "kTCCService$svc" "$id" "$path"
 		done
