@@ -9,6 +9,9 @@ cwd=
 # run it through a login + interactive zsh so it gets the same PATH as a shell window
 [ $# -gt 0 ] && set -- /bin/zsh -lic 'exec "$@"' zsh "$@"
 ~/.local/bin/wmctl opening 2>/dev/null
+# run from a Claude Code session, kitty would start with its CLAUDE_CODE_CHILD_SESSION and the rest (open passes the
+# environment on) and hand them to every window: claude there then says "Transcript saving is off" and saves nothing
+for v in ${!CLAUDE@} AI_AGENT; do unset "$v"; done
 args=(--single-instance --directory "${cwd:-$HOME}")
 if pgrep -xq kitty; then
 	# in the background: a kitty started without --single-instance (from the Dock) doesn't take the window, and this
