@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# ssh-paste-image PANE_ID PANE_TTY: tmux's Ctrl+V in a pane that's in ssh (tmux.conf). Claude Code on a server looks
+# for an image on the server's clipboard, not this machine's, so an image copied here is sent to the server's /tmp
+# over a second connection (the pane's ssh options, minus forwards and the remote command) and its path pasted, which
+# Claude Code attaches like a pasted image. Needs ssh to get in without asking (keys). No image on the clipboard: the
+# pane gets Ctrl+V as usual.
+pane=$1 tty=${2#/dev/}
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+img=$tmp/image.png
+if [ "$(uname)" = Darwin ]; then
+	osascript -e "set f to open for access POSIX file \"$img\" with write permission" \
+		-e 'write (the clipboard as «class PNGf») to f' -e 'close access f' >/dev/null 2>&1
+else
+	export WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-1}
+	wl-paste --type image/png >"$img" 2>/dev/null || xclip -selection clipboard -t image/png -o >"$img" 2>/dev/null
+fi
+pid=$(ps -t "$tty" -o stat= -o pid= -o comm= | awk '$1 ~ /\+/ && $3 ~ /(^|\/)ssh$/ { print $2; exit }')
+[ -s "$img" ] && [ -n "$pid" ] || { tmux send-keys -t "$pane" C-v; exit; }
+
+args=()
+if [ -r "/proc/$pid/cmdline" ]; then
+	while IFS= read -r -d '' a; do args+=("$a"); done <"/proc/$pid/cmdline"
+else
+	# macOS has no exact argv to read: an option value with a space in it comes apart here
+	read -r -a args <<<"$(ps -o args= -p "$pid")"
+fi
+# the options that say how to connect, and the destination
+opts=() dest= i=1
+while [ $i -lt ${#args[@]} ]; do
+	a=${args[$i]} i=$((i + 1))
+	case $a in
+	--) dest=${args[$i]}; break ;;
+	-?*)
+		a=${a#-}
+		while [ -n "$a" ]; do
+			c=${a:0:1} a=${a:1}
+			case $c in
+			[bBcFiIJlmop]) [ -n "$a" ] || { a=${args[$i]} i=$((i + 1)); }; opts+=("-$c" "$a") a= ;;
+			[DEeLOQRSWw]) [ -n "$a" ] || i=$((i + 1)); a= ;;
+			[46C]) opts+=("-$c") ;;
+			esac
+		done ;;
+	*) dest=$a; break ;;
+	esac
+done
+[ -n "$dest" ] || { tmux display-message "Clipboard image not sent: no host in '${args[*]}'"; exit; }
+
+remote=/tmp/clipboard-$(date +%Y%m%d-%H%M%S).png
+mkdir -p ~/.cache/ssh-paste-image
+# ssh takes the first value it's given for an option, so these go ahead of the pane's; the master connection stays up
+# a minute, for the next image
+if ssh -T -o BatchMode=yes -o ConnectTimeout=10 -o ClearAllForwardings=yes -o RemoteCommand=none -o ControlMaster=auto \
+	-o ControlPersist=60 -o ControlPath=~/.cache/ssh-paste-image/%C "${opts[@]}" "$dest" "umask 077; cat >$remote" \
+	<"$img" 2>"$tmp/err"; then
+	tmux set-buffer -b ssh-paste-image "$remote"
+	tmux paste-buffer -dp -b ssh-paste-image -t "$pane"
+else
+	tmux display-message "Clipboard image not sent to $dest: $(tail -1 "$tmp/err")"
+fi

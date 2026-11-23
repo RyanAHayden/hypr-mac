@@ -233,6 +233,7 @@ are marked by yabai-helper first (`~/.cache/quiet-crash`), so the ones that cras
 | `fip host port…` `dip port…` `lip` | ssh port forwards: start / stop / list |
 | `compress dir` `decompress f` | tar.gz |
 | `ssh` | resets mouse/alt-screen junk after a drop and reconnects sessions that were up 30s+ |
+| Ctrl+V in tmux, in ssh | pastes an image copied on the Mac into Claude Code on the server: `.local/bin/ssh-paste-image` sends it to the server's `/tmp` and pastes the path (needs key login; anything else on the clipboard is a normal Ctrl+V) |
 
 Ctrl+X Ctrl+E opens the command line in nvim. Prompt is starship with the Linux `.config/starship.toml`, in the theme's foreground (ANSI white) instead of cyan.
 
