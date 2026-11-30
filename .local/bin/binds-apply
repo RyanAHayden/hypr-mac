@@ -11,7 +11,11 @@
 # keys: a-z, 0-9, f1-f20, return, space, tab, escape, backspace, left/right/up/down, minus, equal, slash, backslash,
 # comma, or any Karabiner key_code. Commands run in sh with Homebrew on PATH. Right Cmd stays a normal Cmd (Karabiner's
 # Linux-style ctrl shortcuts send it), so only physical left Cmd hits SUPER binds; unbound combos still reach apps.
-# In Moonlight, Option is the streamed desktop's Win key, so binds on Option without SUPER don't fire there (SUPER ones do).
+# In Moonlight (the streamed desktop's Win key is the Super you expect from left Cmd), binds on Option without SUPER don't
+# fire, and neither do SUPER binds: left Cmd combos go to the host as Super (Moonlight's capturesyskeys, see setup.sh).
+# Only the binds that move around this Mac still run there: workspace focus/move (SUPER+1..0, A/D, Shift/Option
+# variants, SUPER+Ctrl+Tab), the scratchpad (SUPER+S, SUPER+Option+S) and SUPER+Escape (system menu), picked by command
+# (wmctl ws / wmctl pad toggle|move / power-menu) in `keep` below. SUPER+Tab is AltTab's own rule, above this one, and also stays.
 export PATH="/opt/homebrew/bin:$PATH"
 conf=~/.config/binds/bindings.conf
 kb=~/.config/karabiner/karabiner.json
@@ -23,6 +27,9 @@ if ! rule=$(jq -Rn --arg path "$path" '
 	def to_mod: {super: "left_command", cmd: "left_command", shift: "left_shift", alt: "left_option", ctrl: "left_control"};
 	def names: {return: "return_or_enter", space: "spacebar", backspace: "delete_or_backspace", left: "left_arrow",
 		right: "right_arrow", up: "up_arrow", down: "down_arrow", minus: "hyphen", equal: "equal_sign"};
+	def moonlight_unless: {type: "frontmost_application_unless", bundle_identifiers: ["^com\\.moonlight-stream\\.Moonlight$"]};
+	# SUPER binds that keep running on the Mac while a Moonlight stream is frontmost
+	def keep: test("^~/\\.local/bin/(wmctl (ws |pad (toggle|move))|power-menu)");
 	# "mods - key" -> {key_code, mods}; $table maps modifier names
 	def combo($table; $n):
 		(capture("^(?<m>.*?)\\s*-\\s*(?<k>[^ ]+)$") // error("line \($n): expected mods - key, got \"\(.)\""))
@@ -33,7 +40,7 @@ if ! rule=$(jq -Rn --arg path "$path" '
 		| select(. != "" and (startswith("#") | not))
 		| (capture("^(?<keys>[^:]+?)\\s*:\\s*(?<cmd>.+)$") // error("line \($n): no \" : command\""))
 		| (.keys | combo(from_mod; $n)) as $from
-		| {keys: .keys, from: {key_code: $from.key_code, modifiers: {mandatory: $from.mods}}}
+		| {keys: .keys, keep: (.cmd | keep), from: {key_code: $from.key_code, modifiers: {mandatory: $from.mods}}}
 			+ if .cmd | startswith("send ") then
 				{to: [.cmd[5:] | if test(" - ") then combo(to_mod; $n) else {key_code: (names[.] // .), mods: []} end
 					| {key_code} + (if .mods == [] then {} else {modifiers: .mods} end)]}
@@ -45,9 +52,10 @@ if ! rule=$(jq -Rn --arg path "$path" '
 	| (group_by(.from) | map(select(length > 1))[0] // null) as $dup
 	| if $dup then error("bound twice: \($dup[0].keys)") else . end
 	| {description: "SUPER binds (generated from ~/.config/binds/bindings.conf by binds-apply)",
-		manipulators: map({type: "basic"} + del(.keys)
-			+ if .from.modifiers.mandatory | index("option") and (index("left_command") | not) then
-				{conditions: [{type: "frontmost_application_unless", bundle_identifiers: ["^com\\.moonlight-stream\\.Moonlight$"]}]}
+		manipulators: map(.from.modifiers.mandatory as $m | {type: "basic"} + del(.keys, .keep)
+			# in a Moonlight stream the bind stays on the Mac only if kept; SUPER ones otherwise go to the host
+			+ if ($m | index("left_command")) then (if .keep then {} else {conditions: [moonlight_unless]} end)
+			elif $m | index("option") then {conditions: [moonlight_unless]}
 			else {} end)}
 ' <"$conf" 2>&1); then
 	msg=$(sed 's/^jq: error[^:]*: //' <<<"$rule" | head -1)

@@ -167,7 +167,7 @@ defaults write art.ginzburg.MiddleClick allowMoreFingers -bool false
 # Moonlight is remote desktop only (no games): 2560x1600 = the screen below the notch, which the hosts' virtual display
 # matches; mode 1 = native fullscreen on its own Space (mode 0 is a fake fullscreen that covers the Space and can't be
 # moved); fixed 20 Mbps, no vsync/frame pacing (latency over smoothness); no mouse acceleration; quit the app on disconnect so Sunshine's undo runs;
-# capture system keys always (2), or Moonlight drops Cmd: right Cmd is then the host's Super (left Cmd's binds still run here)
+# capture system keys always (2), or Moonlight drops Cmd: Cmd is then the host's Super (SUPER binds only run here for workspaces, scratchpad and SUPER+Escape, see binds-apply)
 m=com.moonlight-stream.Moonlight
 # Moonlight calls itself a game (LSSupportsGameMode), so fullscreen streams switched on Game Mode: opt it out and
 # re-sign ad hoc (no hardened runtime, so its own frameworks still load). A brew upgrade undoes it until setup runs again.
@@ -193,6 +193,9 @@ defaults write com.apple.dock autohide -bool true
 # no Dock: macOS can't turn it off (it also runs Spaces/Mission Control, and yabai's scripting addition lives in it),
 # so it autohides with a ~17-minute reveal delay and holds no apps
 defaults write com.apple.dock autohide-delay -float 1000
+# an app bouncing its icon (launch or attention) slides a hidden Dock into view; with bouncing off nothing makes it
+defaults write com.apple.dock no-bouncing -bool true
+defaults write com.apple.dock launchanim -bool false
 defaults write com.apple.dock persistent-apps -array
 defaults write com.apple.dock persistent-others -array
 defaults write com.apple.dock show-recents -bool false

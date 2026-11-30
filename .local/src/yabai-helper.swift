@@ -429,6 +429,21 @@ final class Focus {
 		if let w = here.first(where: { $0["pid"] as? Int == front }), let id = w["id"] as? Int { bring(id, to: back) }
 	}
 
+	// WORKAROUND, not a cure. Landing on an empty Space (or one whose windows aren't visible) makes macOS activate Zen (Firefox keeps an all-Spaces window
+	// alive while its Space is current, so Zen "has a window" on every Space). Zen then raises its real window on
+	// another Space ~120 ms later and the Dock follows it, despite AppleSpacesSwitchOnActivate = 0, so the jump bounces
+	// back. Hand the activation to Finder (what macOS itself picks for an empty Desktop) before Zen acts.
+	func settleEmptySpace() {
+		guard let space = currentSpace(), space != attic,
+			let front = NSWorkspace.shared.frontmostApplication, front.bundleIdentifier != "com.apple.finder",
+			let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first else { return }
+		guard one(["--spaces", "--space"])?["is-native-fullscreen"] as? Bool != true else { return }
+		let here = list(["--windows", "--space", String(space)]).filter(usable)
+		if here.contains(where: { $0["pid"] as? Int == Int(front.processIdentifier) }) { return } // the app belongs here
+		closedAt = Date() // the activation is ours, not an alt-tab
+		if let id = here.first?["id"] as? Int { focus(id) } else { finder.activate(options: [.activateIgnoringOtherApps]) }
+	}
+
 	func bring(_ id: Int, to space: Int) {
 		parked.removeAll { $0 == id }
 		_ = yabai(["window", String(id), "--space", String(space)])
@@ -1011,7 +1026,7 @@ notify_register_dispatch("wm.opaque", &tokens[11], .main) { _ in focuser.repin()
 notify_register_dispatch("wm.focuslock", &tokens[9], .main) { _ in focuser.lockChanged(); bar.refresh() }
 notify_register_dispatch("wm.awake", &tokens[10], .main) { _ in stayAwake = sleepDisabled(); bar.refresh() }
 let ws = NSWorkspace.shared.notificationCenter
-ws.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main) { _ in focuser.leaveAttic(); dimmer.ensure(); bar.refresh() }
+ws.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main) { _ in focuser.leaveAttic(); focuser.settleEmptySpace(); dimmer.ensure(); bar.refresh() }
 ws.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { note in
 	// focus lock: the app activating can come before yabai reports its new window focused, so check now too
 	if focusLocked, focuser.holdFocus(one(["--windows", "--window"])) { return }

@@ -53,7 +53,7 @@ Modifiers are laid out like Linux, via Karabiner-Elements (`.config/karabiner/ka
 
 | Physical key | Becomes | Used for |
 |---|---|---|
-| Caps Lock | Ctrl | Same as Ctrl (Fn+Caps Lock toggles real Caps Lock, e.g. to turn off a stuck light) |
+| Caps Lock | Ctrl | Same as Ctrl (Fn+Ctrl, or Fn+Caps Lock, which is already Ctrl by then, toggles real Caps Lock, e.g. to turn off a stuck light) |
 | Ctrl | Linux-style Ctrl | Ctrl+C/V/S/T/W/F/Z/1..0... = Cmd+... in GUI apps (not Ctrl+H: Cmd+H hides the app; in Obsidian Ctrl+D/U/R/H/L and in VS Code Ctrl+D/E/I/J/K/L/N/O/R/U/V/W/Y stay Ctrl for vim mode and pane switching; with Shift they're Cmd+Shift again in VS Code, e.g. Ctrl+Shift+D/E = debug/explorer, except Ctrl+Shift+H/J/K/L (resize) and Ctrl+Shift+G (Source Control) which stay Ctrl), Ctrl+arrows/Backspace = word jump/delete, Home/End = line start/end. Real Ctrl in kitty/Terminal (copy/paste there is Ctrl+Shift+C/V) and in games (anything run by `java` such as Minecraft, Steam and Epic games), so Ctrl-to-sprint can't Cmd+Q/Cmd+W them |
 | Option | Alt | Never bound alone, so nvim/tmux get Meta (M-h, M-1..9, M-Enter) from either side. Outside terminals Alt+[ / Alt+] are back/forward (Cmd+[ / ] do nothing) |
 | Left Cmd | SUPER | All window manager binds (`bindings.conf`). Unbound Cmd combos still reach apps: Cmd+C/V/X, Cmd+Q (Cmd+Tab is AltTab) |
@@ -233,7 +233,7 @@ are marked by yabai-helper first (`~/.cache/quiet-crash`), so the ones that cras
 | `fip host port…` `dip port…` `lip` | ssh port forwards: start / stop / list |
 | `compress dir` `decompress f` | tar.gz |
 | `ssh` | resets mouse/alt-screen junk after a drop and reconnects sessions that were up 30s+ |
-| Ctrl+V in tmux, in ssh | pastes an image copied on the Mac into Claude Code on the server: `.local/bin/ssh-paste-image` sends it to the server's `/tmp` and pastes the path (needs key login; anything else on the clipboard is a normal Ctrl+V) |
+| Ctrl+V in ssh (kitty, or tmux in it) | pastes an image copied on the Mac into Claude Code on the server: `.local/bin/ssh-paste-image` sends it to the server's `/tmp` and pastes the path (needs key login; anything else on the clipboard is a normal Ctrl+V) |
 
 Ctrl+X Ctrl+E opens the command line in nvim. Prompt is starship with the Linux `.config/starship.toml`, in the theme's foreground (ANSI white) instead of cyan.
 
@@ -260,7 +260,7 @@ Ctrl+X Ctrl+E opens the command line in nvim. Prompt is starship with the Linux 
   title in `moonlight-stream`. Karabiner sends left Ctrl (and Caps Lock) as right Ctrl in Moonlight: the work
   laptop's PowerToys Keyboard Manager swallows a left Ctrl coming in through Sunshine, which drops Ctrl from
   shortcuts or leaves apps thinking it's still held. Moonlight captures system keys (otherwise it drops Cmd), so right Cmd is the
-  host's Super; left Cmd's binds still run on the Mac, but an unbound left Cmd combo reaches the host as Super too. Host side (not in this repo): the work laptop's Sunshine streams whatever its primary screen is and leaves the
+  host's Super. Left Cmd combos reach the host as Super too, because `binds-apply` leaves its SUPER binds off while Moonlight is frontmost, except the ones that move around this Mac: workspace focus/move (SUPER+1..0, A/D, Shift, Shift+Option, SUPER+Ctrl+Tab), the scratchpad (SUPER+S, SUPER+Option+S) and SUPER+Escape (SUPER+Tab is AltTab, also kept). Host side (not in this repo): the work laptop's Sunshine streams whatever its primary screen is and leaves the
   display layout alone: its own screen (mirrored with the virtual display, and left on) at its own resolution, or the
   virtual display with the lid closed. Pinning it to the virtual display failed while mirrored. It keeps its Windows cursor (blanking it caused trouble);
   omarchy-desktop's Sunshine streams a headless output sized to the client

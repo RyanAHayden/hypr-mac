@@ -428,6 +428,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/term"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -444,6 +452,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/term /opt/homebrew/bin/tmux new -A -s Work"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -462,6 +478,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl opening; /Applications/Zen.app/Contents/MacOS/zen --new-window"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -478,6 +502,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl opening; /Applications/Zen.app/Contents/MacOS/zen --blank-window"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -497,6 +529,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl opening; /Applications/Zen.app/Contents/MacOS/zen --private-window"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -513,6 +553,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl opening; osascript -e 'tell application \"Finder\"' -e 'make new Finder window to home' -e 'activate' -e 'end tell'"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -531,6 +579,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/term /opt/homebrew/bin/nvim"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -547,6 +603,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/term /opt/homebrew/bin/btop"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -565,6 +629,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; open -a Steam"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -581,6 +653,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl pad show; open -a Discord"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -599,6 +679,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl pad show; open -a Spotify"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -616,6 +704,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl pad show; open -a KeePassXC"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -632,6 +728,14 @@
                                 "to": [
                                     {
                                         "key_code": "f19"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -655,6 +759,14 @@
                                             "left_shift"
                                         ]
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -671,6 +783,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/menu-extra Sound   # Sound menu: output device, volume"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -689,6 +809,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/menu-extra Bluetooth   # Bluetooth menu: devices, on/off"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -704,6 +832,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/term ~/.local/bin/keybinds   # keybinds, fzf to filter"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -722,6 +858,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; open -a Calculator"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -739,6 +883,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; open -g \"raycast://extensions/raycast/clipboard-history/clipboard-history\""
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -755,6 +907,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; open -g \"raycast://extensions/raycast/emoji-symbols/search-emoji-symbols\""
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -774,6 +934,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; open -g \"raycast://extensions/ryanahayden/hypr-mac-theme/switch-theme\""
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -790,6 +958,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/theme wallpaper next"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -841,6 +1017,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; open -a \"Activity Monitor\""
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -857,6 +1041,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/menu-extra Wi   # Wi-Fi menu (its name includes the connection state)"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -875,6 +1067,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/night-shift   # toggle Night Shift (Omarchy nightlight)"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -891,6 +1091,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; open \"x-apple.systempreferences:com.apple.Displays-Settings.extension\""
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -909,6 +1117,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/menu-extra Battery   # Battery menu"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -924,6 +1140,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl close"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -942,6 +1166,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl kill"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -958,6 +1190,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl quit"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -973,6 +1213,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl hide"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -991,6 +1239,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl unhide"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1008,6 +1264,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/yabai-pause   # pause/resume yabai (lets Cmd-drag reach macOS)"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1023,6 +1287,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --toggle zoom-fullscreen"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1041,6 +1313,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --toggle zoom-parent   # tiled fullscreen: fill its split only"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1058,6 +1338,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --toggle native-fullscreen"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1074,6 +1362,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --toggle float --grid 6:6:1:1:4:4"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1089,6 +1385,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/window-pop   # pop out: float centered, sticky, on top (again: put back)"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1107,6 +1411,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/focus-lock   # focus lock: new windows open without stealing focus (lock in the menu bar)"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1122,6 +1434,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --toggle split"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1140,6 +1460,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --swap largest"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1157,6 +1485,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m space --mirror y-axis"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1179,6 +1515,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1199,6 +1543,14 @@
                                 "to_after_key_up": [
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1222,6 +1574,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1243,6 +1603,14 @@
                                 "to_after_key_up": [
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1266,6 +1634,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1287,6 +1663,14 @@
                                 "to_after_key_up": [
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1311,6 +1695,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1334,6 +1726,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1356,6 +1756,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1377,6 +1785,14 @@
                                 "to_after_key_up": [
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1401,6 +1817,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1424,6 +1848,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1440,6 +1872,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m space --balance"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1458,6 +1898,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/toggle-menubar"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1473,6 +1921,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/window-opacity toggle   # Backspace: focused window stays opaque when unfocused, on/off"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1495,6 +1951,14 @@
                                 "to_after_key_up": [
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1519,6 +1983,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1536,6 +2008,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/quadrant-tile   # no gaps/borders, every Space"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1552,6 +2032,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/space-layout        # bsp -> stack -> float"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1571,6 +2059,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/space-layout back"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1586,6 +2082,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl group toggle"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1604,6 +2108,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl group into west"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1620,6 +2132,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl group into east"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1638,6 +2158,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl group into north"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1654,6 +2182,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/wmctl group into south"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1736,6 +2272,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1759,6 +2303,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1781,6 +2333,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1802,6 +2362,14 @@
                                 "to_after_key_up": [
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1857,6 +2425,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1877,6 +2453,14 @@
                                 "to_after_key_up": [
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1899,6 +2483,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1919,6 +2511,14 @@
                                 "to_after_key_up": [
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1941,6 +2541,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -1961,6 +2569,14 @@
                                 "to_after_key_up": [
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -1983,6 +2599,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2004,6 +2628,14 @@
                                     {
                                         "shell_command": "~/.local/bin/bind-repeat stop"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2020,6 +2652,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --warp west"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -2038,6 +2678,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --warp south"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2054,6 +2702,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --warp north"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -2072,6 +2728,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --warp east"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2088,6 +2752,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --swap west"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -2106,6 +2778,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --swap south"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2123,6 +2803,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --swap north"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2139,6 +2827,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --swap east"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -2751,6 +3447,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --display west; yabai -m display --focus west"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2768,6 +3472,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --display east; yabai -m display --focus east"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -2787,6 +3499,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --display north; yabai -m display --focus north"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2804,6 +3524,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --display south; yabai -m display --focus south"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -2823,6 +3551,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --display west; yabai -m display --focus west"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2840,6 +3576,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --display east; yabai -m display --focus east"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -2859,6 +3603,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --display north; yabai -m display --focus north"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2876,6 +3628,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m window --display south; yabai -m display --focus south"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -2946,6 +3706,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m space --display west; yabai -m display --focus west"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2963,6 +3731,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m space --display east; yabai -m display --focus east"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -2982,6 +3758,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m space --display north; yabai -m display --focus north"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -2999,6 +3783,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai -m space --display south; yabai -m display --focus south"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -3020,6 +3812,14 @@
                                             "left_command"
                                         ]
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -3037,6 +3837,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; pmset displaysleepnow"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -3053,6 +3861,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; yabai --restart-service; ~/.local/bin/binds-apply"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -3075,6 +3891,14 @@
                                             "left_shift"
                                         ]
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -3090,6 +3914,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/notifications dismiss"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -3108,6 +3940,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/notifications dismiss"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -3125,6 +3965,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/notifications dismiss-all"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -3141,6 +3989,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/notifications center"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -3160,6 +4016,14 @@
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/notifications center"
                                     }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
+                                    }
                                 ]
                             },
                             {
@@ -3175,6 +4039,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/display-scale up"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             },
@@ -3192,6 +4064,14 @@
                                 "to": [
                                     {
                                         "shell_command": "export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin; ~/.local/bin/display-scale down"
+                                    }
+                                ],
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_unless",
+                                        "bundle_identifiers": [
+                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                        ]
                                     }
                                 ]
                             }
@@ -3279,12 +4159,12 @@
                         ]
                     },
                     {
-                        "description": "fn+caps_lock -> caps lock (caps lock alone is ctrl)",
+                        "description": "fn+ctrl (or fn+caps_lock, which is already ctrl by now) -> caps lock",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "from": {
-                                    "key_code": "caps_lock",
+                                    "key_code": "left_control",
                                     "modifiers": {
                                         "mandatory": [
                                             "fn"
