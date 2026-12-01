@@ -35,6 +35,7 @@
 // which runs it as a LaunchAgent.
 import AppKit
 import IOKit
+import IOKit.pwr_mgt
 import notify
 
 // MARK: - yabai over its socket (same message format as `yabai -m`: int32 length, then each arg NUL-terminated, then NUL)
@@ -933,10 +934,28 @@ final class Binds {
 
 // With sleep disabled ("Keep Awake With Lid Closed", .config/raycast/scripts/power-lid-sleep.sh) macOS leaves the screen
 // on when the lid shuts, so blank it: when the lid closes, and when the screen wakes while it's closed.
+// With the lid open the display is held on as well (holdDisplay), so only closing the lid turns it off.
 let pmRoot = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
+func lidShut() -> Bool {
+	IORegistryEntryCreateCFProperty(pmRoot, "AppleClamshellState" as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue() as? Bool ?? false
+}
+
+// With the lid open and sleep disabled the display stays on too (an assertion), so only closing the lid turns it off
+var displayHold: IOPMAssertionID = 0
+func holdDisplay(lidClosed: Bool? = nil) {
+	let want = sleepDisabled() && !(lidClosed ?? lidShut())
+	if want, displayHold == 0 {
+		IOPMAssertionCreateWithName(kIOPMAssertPreventUserIdleDisplaySleep as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),
+			"Keep Awake With Lid Closed: lid open" as CFString, &displayHold)
+	} else if !want, displayHold != 0 {
+		IOPMAssertionRelease(displayHold)
+		displayHold = 0
+	}
+}
+
 func blankIfLidClosed(_ closed: Bool? = nil) {
-	let shut = closed ?? (IORegistryEntryCreateCFProperty(pmRoot, "AppleClamshellState" as CFString, kCFAllocatorDefault, 0)?
-		.takeRetainedValue() as? Bool ?? false)
+	let shut = closed ?? lidShut()
+	holdDisplay(lidClosed: shut)
 	guard shut, sleepDisabled() else { return }
 	let p = Process()
 	p.executableURL = URL(fileURLWithPath: "/usr/bin/pmset")
@@ -1026,7 +1045,7 @@ notify_register_dispatch("wm.created", &tokens[8], .main) { token in
 }
 notify_register_dispatch("wm.opaque", &tokens[11], .main) { _ in focuser.repin() }
 notify_register_dispatch("wm.focuslock", &tokens[9], .main) { _ in focuser.lockChanged(); bar.refresh() }
-notify_register_dispatch("wm.awake", &tokens[10], .main) { _ in stayAwake = sleepDisabled(); bar.refresh() }
+notify_register_dispatch("wm.awake", &tokens[10], .main) { _ in stayAwake = sleepDisabled(); holdDisplay(); bar.refresh() }
 let ws = NSWorkspace.shared.notificationCenter
 ws.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main) { _ in focuser.leaveAttic(); focuser.settleEmptySpace(); dimmer.ensure(); bar.refresh() }
 ws.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { note in
@@ -1058,7 +1077,7 @@ NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenPar
 // mouse events); the slow timer catches menus closing while the mouse is still, and window counts changing without an event.
 NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged]) { e in bar.trackMouse(); focuser.track(e.cgEvent?.location) }
 Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { _ in bar.trackMouse() }
-Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { _ in stayAwake = sleepDisabled(); bar.refresh() } // sleep also changes outside the toggle (sudo pmset)
+Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { _ in stayAwake = sleepDisabled(); holdDisplay(); bar.refresh() } // sleep also changes outside the toggle (sudo pmset)
 bar.rebuild()
 dimmer.ensure()
 focuser.syncZoom(one(["--windows", "--window"])) // a window may already be zoomed (helper restarted)
