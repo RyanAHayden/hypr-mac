@@ -439,9 +439,11 @@ final class Focus {
 			let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first else { return }
 		guard one(["--spaces", "--space"])?["is-native-fullscreen"] as? Bool != true else { return }
 		let here = list(["--windows", "--space", String(space)]).filter(usable)
-		if here.contains(where: { $0["pid"] as? Int == Int(front.processIdentifier) }) { return } // the app belongs here
+		let mine = here.first(where: { $0["pid"] as? Int == Int(front.processIdentifier) })
+		// the app belongs here, unless focus is still on its window on another Space (a zoomed Zen on workspace 1)
+		if mine != nil, one(["--windows", "--window"])?["space"] as? Int == space { return }
 		closedAt = Date() // the activation is ours, not an alt-tab
-		if let id = here.first?["id"] as? Int { focus(id) } else { finder.activate(options: [.activateIgnoringOtherApps]) }
+		if let id = (mine ?? here.first)?["id"] as? Int { focus(id) } else { finder.activate(options: [.activateIgnoringOtherApps]) }
 	}
 
 	func bring(_ id: Int, to space: Int) {
