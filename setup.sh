@@ -325,7 +325,14 @@ defaults write com.apple.speech.recognition.AppleSpeechRecognition.prefs Dictati
 # F20 (unbound), reapplied at login by a LaunchAgent. Karabiner (fn_function_keys in karabiner.json) does the same for
 # the built-in keyboard it grabs, with F3 = full-screen screenshot to a file (Ctrl+Shift+3)
 fnmap='{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0xC0000029F,"HIDKeyboardModifierMappingDst":0x70000006F},{"HIDKeyboardModifierMappingSrc":0xFF0100000010,"HIDKeyboardModifierMappingDst":0x70000006F},{"HIDKeyboardModifierMappingSrc":0xC00000221,"HIDKeyboardModifierMappingDst":0xFF00000009},{"HIDKeyboardModifierMappingSrc":0xC000000CF,"HIDKeyboardModifierMappingDst":0xFF00000008}]}'
+# The built-in keyboard also gets Caps Lock -> left Ctrl, for the moments Karabiner isn't grabbing it (it lets go at
+# system_will_sleep and grabs again ~1s after wake): a Caps Lock press then, e.g. to wake the Mac, turned real caps lock
+# on. Karabiner reads the raw key under this mapping, so it still sees caps_lock. Not on every keyboard: on Karabiner's
+# virtual one it would turn Fn+Ctrl's caps_lock back into Ctrl
+capsmap="${fnmap%]\}},{\"HIDKeyboardModifierMappingSrc\":0x700000039,\"HIDKeyboardModifierMappingDst\":0x7000000E0}]}"
+builtin='{"Built-In":1,"PrimaryUsagePage":1,"PrimaryUsage":6}'
 hidutil property --set "$fnmap" >/dev/null
+hidutil property --matching "$builtin" --set "$capsmap" >/dev/null
 cat >~/Library/LaunchAgents/com.ryha.keyboard-brightness-keys.plist <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -333,7 +340,7 @@ cat >~/Library/LaunchAgents/com.ryha.keyboard-brightness-keys.plist <<PLIST
 <dict>
 	<key>Label</key><string>com.ryha.keyboard-brightness-keys</string>
 	<key>ProgramArguments</key>
-	<array><string>/usr/bin/hidutil</string><string>property</string><string>--set</string><string>$fnmap</string></array>
+	<array><string>/bin/sh</string><string>-c</string><string>/usr/bin/hidutil property --set '$fnmap'; /usr/bin/hidutil property --matching '$builtin' --set '$capsmap'</string></array>
 	<key>RunAtLoad</key><true/>
 </dict>
 </plist>
