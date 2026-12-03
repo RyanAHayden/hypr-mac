@@ -328,11 +328,13 @@ fnmap='{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0xC0000029F,"HIDKeybo
 # The built-in keyboard also gets Caps Lock -> left Ctrl, for the moments Karabiner isn't grabbing it (it lets go at
 # system_will_sleep and grabs again ~1s after wake): a Caps Lock press then, e.g. to wake the Mac, turned real caps lock
 # on. Karabiner reads the raw key under this mapping, so it still sees caps_lock. Not on every keyboard: on Karabiner's
-# virtual one it would turn Fn+Ctrl's caps_lock back into Ctrl
+# virtual one it would turn Fn+Ctrl's caps_lock back into Ctrl. Its own caps lock flag is cleared too: while grabbed
+# it can stay stuck on, and every time Karabiner let go at sleep that turned real caps lock back on
 capsmap="${fnmap%]\}},{\"HIDKeyboardModifierMappingSrc\":0x700000039,\"HIDKeyboardModifierMappingDst\":0x7000000E0}]}"
 builtin='{"Built-In":1,"PrimaryUsagePage":1,"PrimaryUsage":6}'
 hidutil property --set "$fnmap" >/dev/null
 hidutil property --matching "$builtin" --set "$capsmap" >/dev/null
+hidutil property --matching "$builtin" --set '{"HIDCapsLockState":0}' >/dev/null
 cat >~/Library/LaunchAgents/com.ryha.keyboard-brightness-keys.plist <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -340,7 +342,7 @@ cat >~/Library/LaunchAgents/com.ryha.keyboard-brightness-keys.plist <<PLIST
 <dict>
 	<key>Label</key><string>com.ryha.keyboard-brightness-keys</string>
 	<key>ProgramArguments</key>
-	<array><string>/bin/sh</string><string>-c</string><string>/usr/bin/hidutil property --set '$fnmap'; /usr/bin/hidutil property --matching '$builtin' --set '$capsmap'</string></array>
+	<array><string>/bin/sh</string><string>-c</string><string>/usr/bin/hidutil property --set '$fnmap'; /usr/bin/hidutil property --matching '$builtin' --set '$capsmap'; /usr/bin/hidutil property --matching '$builtin' --set '{"HIDCapsLockState":0}'</string></array>
 	<key>RunAtLoad</key><true/>
 </dict>
 </plist>
