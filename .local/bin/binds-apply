@@ -9,12 +9,13 @@
 #   mods - key : send mods - key        press another key instead (macOS's own shortcuts), no shell
 #   mods - key : repeat shell command   held down, runs again at the key repeat rate (resize, focus, cycling)
 # keys: a-z, 0-9, f1-f20, return, space, tab, escape, backspace, left/right/up/down, minus, equal, slash, backslash,
-# comma, or any Karabiner key_code. Commands run in sh with Homebrew on PATH. Right Cmd stays a normal Cmd (Karabiner's
-# Linux-style ctrl shortcuts send it), so only physical left Cmd hits SUPER binds; unbound combos still reach apps.
+# comma, or any Karabiner key_code. Commands run in sh with Homebrew on PATH. SUPER is either physical Cmd: each bind
+# gets a right Cmd twin (Karabiner's Linux-style ctrl shortcuts send right Cmd too, but rules don't see their own
+# output, so those never hit a bind); unbound combos still reach apps.
 # In Moonlight, left Cmd is the streamed desktop's Super: no SUPER bind fires on it, so every left Cmd combo goes to the
 # host (Moonlight's capturesyskeys, see setup.sh), and binds on Option without SUPER don't fire either. This Mac's SUPER
-# moves to right Cmd there: each SUPER bind gets a right Cmd twin that only fires while Moonlight is frontmost (unbound
-# right Cmd combos still reach the host as Super). Cmd+Tab is AltTab's own rule, above this one, on either Cmd.
+# is right Cmd there (unbound right Cmd combos still reach the host as Super). Cmd+Tab is AltTab's own rule, above
+# this one, on either Cmd.
 export PATH="/opt/homebrew/bin:$PATH"
 conf=~/.config/binds/bindings.conf
 kb=~/.config/karabiner/karabiner.json
@@ -50,11 +51,10 @@ if ! rule=$(jq -Rn --arg path "$path" '
 	| if $dup then error("bound twice: \($dup[0].keys)") else . end
 	| {description: "SUPER binds (generated from ~/.config/binds/bindings.conf by binds-apply)",
 		manipulators: map(.from.modifiers.mandatory as $m | {type: "basic"} + del(.keys)
-			# in a Moonlight stream left Cmd goes to the host and the bind moves to right Cmd
+			# right Cmd always; left Cmd not in a Moonlight stream, where it goes to the host
 			| if $m | index("left_command") then
 				(. + {conditions: [moonlight("unless")]}),
-				(.from.modifiers.mandatory |= map(if . == "left_command" then "right_command" else . end)
-					| . + {conditions: [moonlight("if")]})
+				(.from.modifiers.mandatory |= map(if . == "left_command" then "right_command" else . end))
 			elif $m | index("option") then . + {conditions: [moonlight("unless")]}
 			else . end)}
 ' <"$conf" 2>&1); then

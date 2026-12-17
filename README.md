@@ -5,7 +5,7 @@ My [Omarchy](https://omarchy.org) setup, rebuilt on macOS: the same keys, worksp
 
 ![Three tiled Ghostty windows (fastfetch, binds, yabai config) with the workspace bar top left](media/desktop.png)
 
-- **Tiling** with yabai, binds through Karabiner. SUPER is left Cmd, and the binds follow Omarchy's
+- **Tiling** with yabai, binds through Karabiner. SUPER is either Cmd, and the binds follow Omarchy's
 - **Instant workspaces** (1-10, plus a scratchpad), with no macOS slide. Alt-tab, minimize and fullscreen stay
   on the workspace you're on
 - **Workspace bar** in the top left of the menu bar, drawn by a small native helper (`yabai-helper`), with a lock
@@ -53,10 +53,10 @@ Modifiers are laid out like Linux, via Karabiner-Elements (`.config/karabiner/ka
 
 | Physical key | Becomes | Used for |
 |---|---|---|
-| Caps Lock | Ctrl | Same as Ctrl (Fn+Ctrl, or Fn+Caps Lock, which is already Ctrl by then, toggles real Caps Lock, e.g. to turn off a stuck light). macOS also maps it to Ctrl on the built-in keyboard (hidutil), so it stays Ctrl around sleep/wake while Karabiner has let go, and that keyboard's own caps lock flag is cleared (stuck on, it turned caps lock on at every sleep) |
+| Caps Lock | Ctrl | Same as Ctrl (SUPER+Caps Lock tapped, or SUPER+Ctrl, toggles real Caps Lock, e.g. to turn off a stuck light; held, it's still Ctrl for SUPER+Ctrl binds). macOS also maps it to Ctrl on the built-in keyboard (hidutil), so it stays Ctrl around sleep/wake while Karabiner has let go, and that keyboard's own caps lock flag is cleared (stuck on, it turned caps lock on at every sleep) |
 | Ctrl | Linux-style Ctrl | Ctrl+C/V/S/T/W/F/Z/1..0... = Cmd+... in GUI apps (not Ctrl+H: Cmd+H hides the app; in Obsidian Ctrl+D/U/R/H/L and in VS Code Ctrl+D/E/I/J/K/L/N/O/R/U/V/W/Y stay Ctrl for vim mode and pane switching; with Shift they're Cmd+Shift again in VS Code, e.g. Ctrl+Shift+D/E = debug/explorer, except Ctrl+Shift+H/J/K/L (resize) and Ctrl+Shift+G (Source Control) which stay Ctrl), Ctrl+arrows/Backspace = word jump/delete, Home/End = line start/end. Real Ctrl in kitty/Terminal (copy/paste there is Ctrl+Shift+C/V) and in games (anything run by `java` such as Minecraft, Steam and Epic games), so Ctrl-to-sprint can't Cmd+Q/Cmd+W them |
 | Option | Alt | Never bound alone, so nvim/tmux get Meta (M-h, M-1..9, M-Enter) from either side. Outside terminals Alt+[ / Alt+] are back/forward (Cmd+[ / ] do nothing) |
-| Left Cmd | SUPER | All window manager binds (`bindings.conf`). Unbound Cmd combos still reach apps: Cmd+C/V/X, Cmd+Q (Cmd+Tab is AltTab) |
+| Cmd (either) | SUPER | All window manager binds (`bindings.conf`); in Moonlight only right Cmd, left Cmd is the host's Super. Unbound Cmd combos still reach apps: Cmd+C/V/X, Cmd+Q (Cmd+Tab is AltTab) |
 | Fn+H/J/K/L | Arrows | Everywhere, Shift works for selecting |
 
 Finder keys follow Dolphin: Return opens, Fn+F2 renames (Return/Esc then finish, as after Ctrl+Shift+N new folder; a
@@ -70,7 +70,7 @@ key, `repeat` for binds that repeat while held). `binds-apply` turns it into a K
 it on every save, so changes are live as soon as you save. Karabiner reads the keyboard below macOS's Secure Input,
 so binds work in password fields too (skhd's event tap gets nothing there, and the key went to the app: SUPER+S
 saved the page). Commands run from Karabiner-Console-User-Server, which needs Accessibility (setup grants it with
-SIP off). SUPER is physical left Cmd; right Cmd is a normal Cmd, and Karabiner's Ctrl shortcuts send right Cmd, so
+SIP off). SUPER is either physical Cmd. Karabiner's Ctrl shortcuts send Cmd too, but its rules never see their own output, so
 Ctrl+S saves instead of firing SUPER+S. Karabiner lets go of the keyboard on sleep and takes it back 2-3 s after
 waking (~1.5 s for macOS to report powered on, ~1 s for its virtual keyboard to be ready); keys pressed in that gap
 reach apps unmapped. If Ctrl shortcuts stop working, `fixkeys` (or "Fix Keyboard" in
@@ -260,13 +260,13 @@ Ctrl+X Ctrl+E opens the command line in nvim. Prompt is starship with the Linux 
   title in `moonlight-stream`. Karabiner sends left Ctrl (and Caps Lock) as right Ctrl in Moonlight: the work
   laptop's PowerToys Keyboard Manager swallows a left Ctrl coming in through Sunshine, which drops Ctrl from
   shortcuts or leaves apps thinking it's still held. Moonlight captures system keys (otherwise it drops Cmd), and left Cmd is the
-  host's Super: `binds-apply` turns every SUPER bind off on left Cmd while Moonlight is frontmost and moves it to right
-  Cmd there, so this Mac's binds are all on right Cmd in a stream (unbound right Cmd combos still reach the host as
+  host's Super: `binds-apply` turns every SUPER bind off on left Cmd while Moonlight is frontmost, so this
+  Mac's binds are only on right Cmd in a stream (unbound right Cmd combos still reach the host as
   Super). Cmd+Tab stays AltTab on either Cmd. Host side (not in this repo): the work laptop's Sunshine streams whatever its primary screen is and leaves the
   display layout alone: its own screen (mirrored with the virtual display, and left on) at its own resolution, or the
   virtual display with the lid closed. Pinning it to the virtual display failed while mirrored. It keeps its Windows cursor (blanking it caused trouble);
-  omarchy-desktop's Sunshine streams a headless output sized to the client
-  (dotfiles `bin/stream-display`).
+  omarchy-desktop's and omarchy-corsairai's Sunshine (Desktop app prep command) stream a headless output sized to
+  the client (dotfiles `bin/stream-display`), so the stream is this screen's 2560x1600.
 - Syncthing runs always (brew service) instead of being bound to a mount.
 - The nvim (LazyVim) config comes from its own repo, [nvim](https://github.com/RyanAHayden/nvim) (cloned to `~/nvim` and stowed into `~/.config/nvim`), shared with dotfiles. It uses the theme `theme` set (see Themes).
 - Zen comes from its own repo, [zen](https://github.com/RyanAHayden/zen) (cloned to `~/zen`), which dotfiles uses too, so prefs, mods, shortcuts and extensions match on both.
