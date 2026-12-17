@@ -50,6 +50,10 @@ signal created window_created "$post wm.created \$YABAI_WINDOW_ID"
 # Moonlight stream windows: clipboard shared with the host (.local/bin/moonlight-stream)
 yabai -m signal --remove moonlight 2>/dev/null
 yabai -m signal --add label=moonlight event=window_created app="^Moonlight$" action="$HOME/.local/bin/moonlight-stream \$YABAI_WINDOW_ID"
+# yabai takes every Cmd+click in any window, so in Moonlight (left Cmd = the host's Super) SUPER+drag never reached the
+# host: while Moonlight is frontmost the modifier is Fn instead
+signal moonlight_mouse application_front_switched "case \$(ps -o comm= -p \$YABAI_PROCESS_ID) in
+  */Moonlight.app/*) yabai -m config mouse_modifier fn ;; *) yabai -m config mouse_modifier cmd ;; esac"
 # Native fullscreen Desktops remember the workspace they came from (.local/bin/fs-origin): ws cycles them right
 # after it, SUPER+its number reaches them, the bar shows them next to it
 signal fs_origin space_changed "[ -e $HOME/.cache/fs-origin/\$YABAI_SPACE_ID ] || $HOME/.local/bin/fs-origin"

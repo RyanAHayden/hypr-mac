@@ -263,7 +263,8 @@ Ctrl+X Ctrl+E opens the command line in nvim. Prompt is starship with the Linux 
   shortcuts or leaves apps thinking it's still held. Moonlight captures system keys (otherwise it drops Cmd), and left Cmd is the
   host's Super: `binds-apply` turns every SUPER bind off on left Cmd while Moonlight is frontmost, so this
   Mac's binds are only on right Cmd in a stream (unbound right Cmd combos still reach the host as
-  Super). Cmd+Tab stays AltTab on either Cmd. Host side (not in this repo): the work laptop's Sunshine streams whatever its primary screen is and leaves the
+  Super). Cmd+Tab stays AltTab on either Cmd. SUPER+drag reaches the host too: yabai's drag modifier is Fn while
+  Moonlight is frontmost (it takes every Cmd+click otherwise), and the mouse is in remote desktop (absolute) mode. Host side (not in this repo): the work laptop's Sunshine streams whatever its primary screen is and leaves the
   display layout alone: its own screen (mirrored with the virtual display, and left on) at its own resolution, or the
   virtual display with the lid closed. Pinning it to the virtual display failed while mirrored. It keeps its Windows cursor (blanking it caused trouble);
   omarchy-desktop's and omarchy-corsairai's Sunshine (Desktop app prep command) stream a headless output sized to

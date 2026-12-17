@@ -166,7 +166,8 @@ defaults write art.ginzburg.MiddleClick fingers -int 3
 defaults write art.ginzburg.MiddleClick allowMoreFingers -bool false
 # Moonlight is remote desktop only (no games): 2560x1600 = the screen below the notch, which the hosts' virtual display
 # matches; mode 1 = native fullscreen on its own Space (mode 0 is a fake fullscreen that covers the Space and can't be
-# moved); fixed 20 Mbps, no vsync/frame pacing (latency over smoothness); no mouse acceleration; quit the app on disconnect so Sunshine's undo runs (Moonlight does that only for its quit combo; moonlight-stream does it when the stream window closes);
+# moved); fixed 20 Mbps, no vsync/frame pacing (latency over smoothness); mouse optimized for remote desktop (the
+# "mouseacceleration" key is Moonlight's absolute mouse mode: the Mac cursor is the host's, not captured like a game); quit the app on disconnect so Sunshine's undo runs (Moonlight does that only for its quit combo; moonlight-stream does it when the stream window closes);
 # capture system keys always (2), or Moonlight drops Cmd: left Cmd is then the host's Super (this Mac's SUPER binds move to right Cmd in Moonlight, see binds-apply)
 m=com.moonlight-stream.Moonlight
 # Moonlight calls itself a game (LSSupportsGameMode), so fullscreen streams switched on Game Mode: opt it out and
@@ -183,7 +184,7 @@ defaults write $m bitrate -int 20000
 defaults write $m windowmode -int 1
 defaults write $m vsync -int 0
 defaults write $m framepacing -int 0
-defaults write $m mouseacceleration -int 0
+defaults write $m mouseacceleration -int 1
 defaults write $m gamepadmouse -int 0
 defaults write $m quitAppAfter -int 1
 defaults write $m capturesyskeys -int 2
