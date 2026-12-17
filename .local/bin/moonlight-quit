@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+# Quit the app running on a Moonlight host (what Moonlight's Ctrl+Alt+Shift+Q does), so its Sunshine session ends
+# instead of waiting for a resume. Usage: moonlight-quit <host name as Moonlight shows it>. moonlight-stream runs it
+# when a stream window closes: closing the window or quitting Moonlight only disconnects (Moonlight sends /cancel
+# only for its Ctrl+Alt+Shift+Q quit combo). Same request, with Moonlight's paired client certificate.
+import os, plistlib, ssl, subprocess, sys, tempfile, urllib.request
+
+name = sys.argv[1]
+prefs = plistlib.loads(subprocess.run(["defaults", "export", "com.moonlight-stream.Moonlight", "-"],
+                                      capture_output=True, check=True).stdout)
+n = next(k.split(".")[1] for k, v in prefs.items() if k.endswith(".hostname") and v == name)
+# its name first (Tailscale MagicDNS, works from anywhere), then the addresses Moonlight knows
+addrs = [name] + [prefs.get(f"hosts.{n}.{a}") for a in ("manualaddress", "localaddress", "remoteaddress")]
+
+ctx = ssl.create_default_context()
+ctx.check_hostname = False
+ctx.verify_mode = ssl.CERT_NONE  # Sunshine's certificate is self-signed (pinned in Moonlight, not checked here)
+with tempfile.TemporaryDirectory() as d:
+    cert, key = os.path.join(d, "cert.pem"), os.path.join(d, "key.pem")
+    open(cert, "wb").write(prefs["certificate"])
+    open(key, "wb").write(prefs["key"])
+    ctx.load_cert_chain(cert, key)
+for addr in filter(None, addrs):
+    url = f"https://{addr}:47984/cancel?uniqueid={prefs['uniqueid']}&uuid={os.urandom(16).hex()}"
+    try:
+        print(urllib.request.urlopen(url, context=ctx, timeout=5).read().decode())
+        sys.exit(0)
+    except OSError as e:
+        print(f"{addr}: {e}", file=sys.stderr)
+sys.exit(1)

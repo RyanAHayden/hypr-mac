@@ -256,7 +256,8 @@ Ctrl+X Ctrl+E opens the command line in nvim. Prompt is starship with the Linux 
   across the top of the copy it sets (`wallpaper-band`, sized from the window server's menu bar height).
 - Moonlight is set up for remote desktop, not games: native fullscreen (own Space) at 2560x1600, the screen below the
   notch, 20 Mbps. When a stream window opens, yabai runs `moonlight-stream`, which runs `clip-sync`, a two-way text
-  clipboard over SSH from this Mac (Moonlight has none) until the window closes. Hosts are matched by stream window
+  clipboard over SSH from this Mac (Moonlight has none) until the window closes. Then `moonlight-quit` quits the app
+  on the host (what Ctrl+Alt+Shift+Q does), so closing the window or Moonlight doesn't leave the session open there. Hosts are matched by stream window
   title in `moonlight-stream`. Karabiner sends left Ctrl (and Caps Lock) as right Ctrl in Moonlight: the work
   laptop's PowerToys Keyboard Manager swallows a left Ctrl coming in through Sunshine, which drops Ctrl from
   shortcuts or leaves apps thinking it's still held. Moonlight captures system keys (otherwise it drops Cmd), and left Cmd is the

@@ -1,15 +1,26 @@
 #!/usr/bin/env bash
 # yabai window_created for Moonlight (yabairc): when a stream window opens, share the clipboard with that host until
-# the window closes. Hosts are matched by the stream window's title.
+# the window closes, then quit the app on the host (moonlight-quit) so its Sunshine session doesn't stay open. Hosts
+# are matched by the stream window's title, which is the host name Moonlight shows.
 wid=$1
 title=$(yabai -m query --windows --window "$wid" | jq -r .title)
 
-# stream windows are titled with the Moonlight host name; the app's own window is "Moonlight"
+# the app's own window is "Moonlight"; ssh host + clipboard kind for the hosts clip-sync knows
 case "$title" in
+  Moonlight | "") exit 0 ;;
   SHS05660770683C) host=work kind=windows ;;
   omarchy-desktop) host=desktop kind=wayland ;;
-  *) exit 0 ;;
+  omarchy-corsairai) host=rycs kind=wayland ;;
 esac
 
 mkdir -p ~/.cache/clip-sync
-exec ~/.local/bin/clip-sync "$host" "$kind" "$wid" </dev/null >/dev/null 2>>~/.cache/clip-sync/log
+exec </dev/null >/dev/null 2>>~/.cache/clip-sync/log
+# clip-sync ends by itself when the window closes
+[ -n "$host" ] && ~/.local/bin/clip-sync "$host" "$kind" "$wid" &
+# same rule as clip-sync: closed after ~6 s of failed queries (one can fail while Spaces switch)
+misses=0
+while [ $misses -lt 3 ]; do
+  sleep 2
+  if yabai -m query --windows --window "$wid" >/dev/null 2>&1; then misses=0; else misses=$((misses + 1)); fi
+done
+~/.local/bin/moonlight-quit "$title"
