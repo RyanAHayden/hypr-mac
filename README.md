@@ -32,7 +32,7 @@ file stowed into `~`. Older setups are in git history.
    ```
 
    Reboot. With SIP off, setup writes every privacy permission straight into the TCC databases (kitty/Terminal
-   get everything, plus yabai, AltTab, MiddleClick, Karabiner and scripting System Events), so you don't
+   get everything, plus yabai, AltTab, MiddleClick, Karabiner, OpenWhispr and scripting System Events), so you don't
    click through Allow prompts. It also disables `systemstatusd` (the purple/orange privacy dots), adds a sudoers
    rule so yabai loads its scripting addition (instant Space switching, Space creation, swapping, opacity), and
    creates the 11 Desktops. `csrutil enable` in Recovery turns SIP back on.
@@ -45,7 +45,8 @@ file stowed into `~`. Older setups are in git history.
    have to do the rest by hand: grant Accessibility (yabai, Karabiner-Console-User-Server, AltTab, MiddleClick), Input Monitoring
    (Karabiner-Core-Service), give kitty and Terminal every Privacy & Security permission (Full Disk Access,
    Accessibility, Input Monitoring, Screen Recording, App Management, Developer Tools), re-run setup.sh from
-   kitty (silences AltTab's monthly screen recording prompt) and add 11 Desktops in Mission Control.
+   kitty (silences AltTab's monthly screen recording prompt) and add 11 Desktops in Mission Control. OpenWhispr
+   asks for Microphone, Accessibility and Input Monitoring the first time you press Right Option.
 
 ## Keys (Cmd = SUPER, Cmd+Option = SUPER+ALT)
 
@@ -86,6 +87,7 @@ the clipboard) and Spotlight's Cmd+Space goes to Raycast. Full list: `.config/bi
 | Cmd+Shift+F, N, T | new Finder window, nvim, btop |
 | Ctrl+Shift+Escape, Cmd+Ctrl+T | Activity Monitor (task manager) |
 | Cmd+Shift+C, M, / | Discord, Spotify, KeePassXC, on the scratchpad (their windows always open there) |
+| Right Option | dictate with OpenWhispr, like Right Alt in dotfiles: tap to start, tap to stop, the text is pasted where you type (local models, nothing leaves the Mac) |
 | Cmd+Option+Space | macOS Dictation (setup gives it a hidden F19 shortcut) |
 | Cmd+W / Cmd+Shift+W / Cmd+Q | close / force kill / quit the app (in kitty, which runs every terminal window, just closes this one) |
 | Cmd+M / Cmd+Option+M | minimize (instant: parked on hidden Space 12) / bring back the latest |
@@ -148,6 +150,17 @@ Focused windows are fully opaque and unfocused ones fade (needs the scripting ad
 - **How see-through the listed apps are while focused** (0.95): `seeThroughOpacity` in `.local/src/yabai-helper.swift`
   (rebuilt by `setup.sh`)
 - **One window**: SUPER+Backspace makes the focused window fully opaque, focused or not, until pressed again
+
+### Dictation (OpenWhispr)
+
+Same setup as dotfiles: OpenWhispr with OpenWhispr's local Ribbon 1 speech model (here the app's CoreML build, on the
+Neural Engine) and its 2B text-edit model to clean up the text, tap Right Option to start and stop. Setup installs the
+cask, writes `~/Library/Application Support/open-whispr/.env`, downloads both models (`.local/bin/openwhispr-models`,
+URLs and checksums from the installed app) and, before the app first starts, `.local/bin/openwhispr-seed` writes the
+rest of the settings into its Local Storage: setup wizard done, no account, local models, Right Option, overlay in
+the middle and only while dictating, no "Meeting detected" prompts. It opens at login, in the menu bar. Change
+anything in its settings afterwards; setup doesn't overwrite them (delete `.prefs-seeded-v2` there and quit the app
+to seed again).
 
 ## Themes
 
@@ -250,7 +263,7 @@ Ctrl+X Ctrl+E opens the command line in nvim. Prompt is starship with the Linux 
   sddm/limine/plymouth, TPM2, reboot-to-windows, GPU toggle, monitor mirror/TV/pin, window labels,
   per-window volume, SUPER+scroll zoom (use Accessibility > Zoom with a modifier), `clds` (Linux sudo wrapper). `c` runs `cld` (claude, bypass permissions, auto-trusts $PWD).
 - Substitutes: Dolphin -> Finder, wiremix/bluetui -> System Settings, quickshell switcher -> AltTab,
-  voxtype -> macOS Dictation, bash -> zsh (`.zshrc`), Waybar -> native menu bar + top-left workspace overlay.
+  voxtype -> macOS Dictation (OpenWhispr is the same as dotfiles), bash -> zsh (`.zshrc`), Waybar -> native menu bar + top-left workspace overlay.
 - Menu bar is pitch black on any wallpaper: macOS 15 has no menu bar colour setting (Reduce transparency makes it
   solid grey), and the menu bar takes the colour of the wallpaper under it, so `set-wallpaper` paints a black band
   across the top of the copy it sets (`wallpaper-band`, sized from the window server's menu bar height).

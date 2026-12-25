@@ -1,0 +1,189 @@
+#!/bin/bash
+# openwhispr-seed: write this setup's OpenWhispr settings into the app's Chromium Local Storage (LevelDB), once per
+# profile and only while the app isn't running (setup.sh runs it before the first start). Ported from dotfiles'
+# openwhispr-launch: skip the setup wizard (dictation is blocked until it's done), use the local models
+# (openwhispr-models downloads them), dictate on Right Option (tap to start/stop), no "Meeting detected" prompts,
+# overlay in the middle and hidden while idle. The app keeps these there, not in .env. Later changes in its settings stay.
+config_dir="$HOME/Library/Application Support/open-whispr"
+sentinel="$config_dir/.prefs-seeded-v2"
+leveldb_dir="$config_dir/Local Storage/leveldb"
+[ -e "$sentinel" ] && exit 0
+if pgrep -xq OpenWhispr; then
+	echo "openwhispr-seed: quit OpenWhispr first" >&2
+	exit 1
+fi
+mkdir -p "$config_dir"
+python3 - "$leveldb_dir" <<'PY' && : >"$sentinel"
+import glob, os, struct, sys
+
+db_dir = sys.argv[1]
+
+table = []
+for i in range(256):
+    c = i
+    for _ in range(8):
+        c = (c >> 1) ^ 0x82F63B78 if (c & 1) else (c >> 1)
+    table.append(c)
+
+def crc32c(buf):
+    c = 0xFFFFFFFF
+    for b in buf:
+        c = table[(c ^ b) & 0xFF] ^ (c >> 8)
+    return c ^ 0xFFFFFFFF
+
+def mask_crc(c):
+    return (((c >> 15) | (c << 17)) + 0xA282EAD8) & 0xFFFFFFFF
+
+def varint(n):
+    out = bytearray()
+    while n >= 0x80:
+        out.append((n & 0x7F) | 0x80)
+        n >>= 7
+    out.append(n)
+    return bytes(out)
+
+def read_varint(buf, i):
+    val, shift = 0, 0
+    while True:
+        b = buf[i]; i += 1
+        val |= (b & 0x7F) << shift
+        if not (b & 0x80):
+            return val, i
+        shift += 7
+
+def iter_wal_records(data):
+    pos, acc = 0, bytearray()
+    while pos + 7 <= len(data):
+        rem = 32768 - (pos % 32768)
+        if rem < 7:
+            pos += rem
+            continue
+        crc, length, rtype = struct.unpack_from("<IHB", data, pos)
+        if rtype == 0 or pos + 7 + length > len(data):
+            break
+        chunk = data[pos + 7:pos + 7 + length]
+        pos += 7 + length
+        if rtype == 1:
+            yield bytes(chunk)
+        elif rtype == 2:
+            acc = bytearray(chunk)
+        elif rtype == 3:
+            acc.extend(chunk)
+        elif rtype == 4:
+            acc.extend(chunk)
+            yield bytes(acc)
+            acc = bytearray()
+
+def frame(payload, pos):
+    """payload as LevelDB log records, for a file already pos bytes long"""
+    out, first = bytearray(), True
+    while first or payload:
+        rem = 32768 - (pos % 32768)
+        if rem < 7:
+            out.extend(b"\x00" * rem)
+            pos += rem
+            rem = 32768
+        chunk, payload = payload[:rem - 7], payload[rem - 7:]
+        rtype = (1 if first else 4) if not payload else (2 if first else 3)
+        out.extend(struct.pack("<IHB", mask_crc(crc32c(bytes([rtype]) + chunk)), len(chunk), rtype))
+        out.extend(chunk)
+        pos += 7 + len(chunk)
+        first = False
+    return bytes(out)
+
+fresh = not os.path.isfile(os.path.join(db_dir, "CURRENT"))
+if fresh:  # never opened yet: make an empty database (comparator, log 3, next file 4, last sequence 0)
+    os.makedirs(db_dir, mode=0o700, exist_ok=True)
+    name = b"leveldb.BytewiseComparator"
+    edit = b"\x01" + varint(len(name)) + name + b"\x02\x03" + b"\x03\x04" + b"\x04\x00"
+    with open(os.path.join(db_dir, "MANIFEST-000001"), "wb") as f:
+        f.write(frame(edit, 0))
+    open(os.path.join(db_dir, "000003.log"), "wb").close()
+    with open(os.path.join(db_dir, "CURRENT"), "w") as f:
+        f.write("MANIFEST-000001\n")
+
+logs = sorted(glob.glob(os.path.join(db_dir, "*.log")))
+if not logs:
+    sys.exit(1)
+
+max_seq = 0
+for lp in logs:
+    for rec in iter_wal_records(open(lp, "rb").read()):
+        if len(rec) >= 12:
+            seq, count = struct.unpack_from("<QI", rec, 0)
+            if count > 0:
+                max_seq = max(max_seq, seq + count - 1)
+
+manifest_name = open(os.path.join(db_dir, "CURRENT"), "r", encoding="utf-8").read().strip()
+manifest_path = os.path.join(db_dir, manifest_name)
+if os.path.isfile(manifest_path):
+    for rec in iter_wal_records(open(manifest_path, "rb").read()):
+        i = 0
+        while i < len(rec):
+            tag, i = read_varint(rec, i)
+            if tag in (2, 3, 4, 9):
+                val, i = read_varint(rec, i)
+                if tag == 4:
+                    max_seq = max(max_seq, val)
+            elif tag == 1:
+                slen, i = read_varint(rec, i)
+                i += slen
+            else:
+                break
+
+speech = "openwhispr-ribbon-1"
+settings = {
+    "notifyMeetingDetection": "false",
+    "meetingProcessDetection": "false",
+    # setup wizard done, no account
+    "onboardingCompleted": "true",
+    "authenticationSkipped": "true",
+    "skipAuth": "true",
+    "onboardingCurrentStep": None,
+    "onboardingSessionV2": None,
+    # what the wizard's "local" choice saves
+    "useLocalWhisper": "true",
+    "localTranscriptionProvider": "nvidia",
+    "parakeetModel": speech,
+    "transcriptionMode": "local",
+    "meetingUseLocalWhisper": "true",
+    "meetingLocalTranscriptionProvider": "nvidia",
+    "meetingParakeetModel": speech,
+    "meetingTranscriptionMode": "local",
+    "uploadUseLocalWhisper": "true",
+    "uploadLocalTranscriptionProvider": "nvidia",
+    "uploadParakeetModel": speech,
+    "uploadTranscriptionMode": "local",
+    "useCleanupModel": "true",
+    "cleanupMode": "local",
+    "cleanupProvider": "openwhispr-local",
+    "cleanupModel": "openwhispr-text-edit-2b-v1-q4_k_m",
+    "useDictationAgent": "false",
+    # Right Option on its own (tap: start, tap again: stop), like Right Alt in dotfiles
+    "dictationKey": "RightOption",
+    "activationMode": "tap",
+    "startMinimized": "true",
+    # overlay: bottom center, only shown while dictating
+    "panelStartPosition": "center",
+    "floatingIconAutoHide": "true",
+    "keepTranscriptionInClipboard": "true",
+    "customDictionary": '["OpenWhispr","dotfiles","syncthing","agent-runner","omarchy","hypr-mac","yabai","Karabiner"]',
+}
+entries = [(b"_file://\x00\x01" + k.encode(), None if v is None else b"\x01" + v.encode()) for k, v in settings.items()]
+if fresh:
+    entries.insert(0, (b"VERSION", b"1"))
+batch = bytearray(struct.pack("<QI", max_seq + 1, len(entries)))
+for k, v in entries:
+    batch.append(0 if v is None else 1)  # 0 deletes the key
+    batch.extend(varint(len(k)) + k)
+    if v is not None:
+        batch.extend(varint(len(v)) + v)
+
+active_log = logs[-1]
+out = frame(bytes(batch), os.path.getsize(active_log))
+
+with open(active_log, "ab") as f:
+    f.write(out)
+    f.flush()
+    os.fsync(f.fileno())
+PY

@@ -40,6 +40,8 @@ pipx install yt-dlp >/dev/null 2>&1 || true
 pipx install yt-dlp-tui >/dev/null 2>&1 || true
 # media: VLC, HandBrake, LosslessCut
 brew install --cask vlc handbrake-app losslesscut
+# OpenWhispr: local dictation on Right Option, like dotfiles (set up below)
+brew install --cask openwhispr
 # Touch ID for sudo, inside tmux too (pam-reattach), in sudo_local so macOS updates don't reset it
 brew install pam-reattach
 # Rust via rustup (not brew's rust, so toolchains/components update with `rustup update`); .zprofile sources ~/.cargo/env
@@ -488,6 +490,10 @@ if $sip_off; then
 	# Raycast runs the theme script (Switch Theme), whose osascript flips dark/light mode through System Events, and
 	# Set Wallpaper's Add Wallpaper Image reads the Finder selection
 	tcc_automation com.raycast.macos /Applications/Raycast.app
+	# OpenWhispr: microphone, Right Option (Input Monitoring) and pasting the text (Accessibility)
+	tcc_grant "$sysdb" kTCCServiceAccessibility com.gizmolabs.openwhispr /Applications/OpenWhispr.app
+	tcc_grant "$sysdb" kTCCServiceListenEvent com.gizmolabs.openwhispr /Applications/OpenWhispr.app
+	tcc_grant "$userdb" kTCCServiceMicrophone com.gizmolabs.openwhispr /Applications/OpenWhispr.app
 	tcc_automation com.raycast.macos /Applications/Raycast.app 0 com.apple.finder /System/Library/CoreServices/Finder.app
 	# yabai-helper swaps Music for Spotify and tells Spotify to play
 	tcc_automation ~/.local/bin/yabai-helper ~/.local/bin/yabai-helper 1 com.spotify.client /Applications/Spotify.app
@@ -531,6 +537,31 @@ defaults write ~/Library/Group\ Containers/group.com.apple.replayd/ScreenCapture
 
 # list Terminal under Privacy & Security > Developer Tools (kitty is added there with the + button)
 spctl developer-mode enable-terminal 2>/dev/null || true
+
+echo "==> dictation: OpenWhispr (Right Option: tap to start, tap to stop), local models like dotfiles"
+# the app reads DICTATION_KEY etc. from .env before anything else; openwhispr-seed writes the rest (wizard done, local
+# models, Right Option) into its Local Storage once, before its first start
+ow_dir=~/Library/Application\ Support/open-whispr
+mkdir -p "$ow_dir"
+if [ ! -e "$ow_dir/.env" ]; then
+	cat >"$ow_dir/.env" <<'EOF'
+# OpenWhispr Environment Variables
+LOCAL_TRANSCRIPTION_PROVIDER=nvidia
+PARAKEET_MODEL=openwhispr-ribbon-1
+DICTATION_LANGUAGE=auto
+CLEANUP_PROVIDER=local
+LOCAL_CLEANUP_MODEL=openwhispr-text-edit-2b-v1-q4_k_m
+DICTATION_KEY=RightOption
+ACTIVATION_MODE=tap
+FLOATING_ICON_AUTO_HIDE=true
+PANEL_START_POSITION=center
+START_MINIMIZED=true
+EOF
+fi
+# Ribbon 1 as the app's CoreML (Neural Engine) bundle + the 2B cleanup model, so the first dictation needs no download
+~/.local/bin/openwhispr-models openwhispr-ribbon-1 openwhispr-text-edit-2b-v1-q4_k_m ||
+	echo "  OpenWhispr: model download failed; run openwhispr-models openwhispr-ribbon-1 openwhispr-text-edit-2b-v1-q4_k_m"
+~/.local/bin/openwhispr-seed || echo "  OpenWhispr was running: quit it and run openwhispr-seed"
 
 echo "==> services and login items"
 yabai --start-service 2>/dev/null || yabai --restart-service
@@ -606,7 +637,7 @@ if $sip_off; then
 	while [ "$(yabai -m query --spaces --display | jq length)" -lt 12 ]; do yabai -m space --create || break; done
 fi
 open -a Karabiner-Elements   # first launch activates its keyboard driver (approve it, see below)
-for a in AltTab MiddleClick Raycast Tailscale; do
+for a in AltTab MiddleClick Raycast Tailscale OpenWhispr; do
 	open -a "$a"
 	osascript -e "tell application \"System Events\" to make login item at end with properties {path:\"/Applications/$a.app\", hidden:true}" >/dev/null 2>&1 || true
 done
@@ -641,6 +672,7 @@ Manual steps:
      kitty and Terminal get everything, so nothing run in them prompts: turn both on in Full Disk Access
      (covers "access data from other apps"), Accessibility, Input Monitoring, Screen & System Audio Recording,
      App Management and Developer Tools; then re-run this script from kitty so the AltTab fix above is written
+     SIP on only: OpenWhispr asks for Microphone, Accessibility and Input Monitoring on the first Right Option press
   2. Open Karabiner-Elements: allow its driver extension (General > Login Items & Extensions) and Input Monitoring
      for Karabiner-Core-Service (SIP off: done above). Until then no binds, Ctrl shortcuts or Caps Lock -> Ctrl
   3. SIP on only: Mission Control (open -a "Mission Control"): add Desktops until there are 12 (11 = scratchpad, 12 = SUPER+M parking)
