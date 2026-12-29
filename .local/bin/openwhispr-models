@@ -50,12 +50,28 @@ coreml = coreml_catalog()
 for model in sys.argv[1:]:
     if model in coreml:
         spec = coreml[model]
-        if spec.get("kind") != "zip":
-            sys.exit(f"openwhispr-models: {model} is not a CoreML zip bundle; download it in the app")
         model_dir = os.path.join(cache, "parakeet-models", model)
         dest = os.path.join(model_dir, "coreml")
         if all(os.path.exists(os.path.join(dest, e)) for e in spec["requiredEntries"]):
             continue
+        if spec.get("kind") == "hf-tree":  # a Hugging Face repo: fetch just the required entries, file by file
+            print(f"Downloading {model} (CoreML, {spec['expectedSizeBytes'] // 1_000_000} MB)", flush=True)
+            repo, staging = spec["hfRepo"], os.path.join(model_dir, ".coreml-staging")
+            tree = json.loads(subprocess.run(["curl", "-fsSL", f"https://huggingface.co/api/models/{repo}/tree/main?recursive=true"],
+                                             capture_output=True, check=True).stdout)
+            files = [f["path"] for f in tree if f["type"] == "file"
+                     and any(f["path"] == e or f["path"].startswith(e + "/") for e in spec["requiredEntries"])]
+            shutil.rmtree(staging, ignore_errors=True)
+            for path in files:
+                fetch(f"https://huggingface.co/{repo}/resolve/main/{path}", None, os.path.join(staging, path))
+            missing = [e for e in spec["requiredEntries"] if not os.path.exists(os.path.join(staging, e))]
+            if missing:
+                sys.exit(f"openwhispr-models: {repo} is missing {', '.join(missing)}")
+            shutil.rmtree(dest, ignore_errors=True)
+            os.rename(staging, dest)
+            continue
+        if spec.get("kind") != "zip":
+            sys.exit(f"openwhispr-models: {model} is not a CoreML bundle this script knows; download it in the app")
         print(f"Downloading {model} (CoreML, {spec['expectedSizeBytes'] // 1_000_000} MB)", flush=True)
         archive, staging = os.path.join(model_dir, f"{model}-coreml.zip"), os.path.join(model_dir, ".coreml-staging")
         fetch(spec["archiveUrl"], spec.get("sha256"), archive)

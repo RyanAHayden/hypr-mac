@@ -153,14 +153,16 @@ Focused windows are fully opaque and unfocused ones fade (needs the scripting ad
 
 ### Dictation (OpenWhispr)
 
-Same setup as dotfiles: OpenWhispr with OpenWhispr's local Ribbon 1 speech model (here the app's CoreML build, on the
-Neural Engine) and its 2B text-edit model to clean up the text, tap Right Option to start and stop. Setup installs the
+Like dotfiles: OpenWhispr with a local speech model and OpenWhispr's 2B text-edit model to clean up the text, tap Right
+Option to start and stop. The speech model is NVIDIA's Parakeet TDT v3 as the app's CoreML build, on the Neural Engine,
+not OpenWhispr's Ribbon 1 (dotfiles' model): Ribbon 1's CoreML build drops whole stretches of speech, often everything
+after the first pause. Setup installs the
 cask, writes `~/Library/Application Support/open-whispr/.env`, downloads both models (`.local/bin/openwhispr-models`,
 URLs and checksums from the installed app) and, before the app first starts, `.local/bin/openwhispr-seed` writes the
 rest of the settings into its Local Storage: setup wizard done, no account, local models, Right Option, overlay in
 the middle and only while dictating, no "Meeting detected" prompts. It opens at login, in the menu bar. Change
 anything in its settings afterwards; setup doesn't overwrite them (delete `.prefs-seeded-v2` there and quit the app
-to seed again).
+to seed again). `openwhispr-seed KEY=VALUE...` sets single keys on an existing profile, with the app quit.
 
 ## Themes
 

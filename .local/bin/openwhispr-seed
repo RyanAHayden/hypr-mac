@@ -4,16 +4,17 @@
 # openwhispr-launch: skip the setup wizard (dictation is blocked until it's done), use the local models
 # (openwhispr-models downloads them), dictate on Right Option (tap to start/stop), no "Meeting detected" prompts,
 # overlay in the middle and hidden while idle. The app keeps these there, not in .env. Later changes in its settings stay.
+# openwhispr-seed KEY=VALUE...: set just those keys, on any profile (still only while the app isn't running).
 config_dir="$HOME/Library/Application Support/open-whispr"
 sentinel="$config_dir/.prefs-seeded-v2"
 leveldb_dir="$config_dir/Local Storage/leveldb"
-[ -e "$sentinel" ] && exit 0
+[ $# -eq 0 ] && [ -e "$sentinel" ] && exit 0
 if pgrep -xq OpenWhispr; then
 	echo "openwhispr-seed: quit OpenWhispr first" >&2
 	exit 1
 fi
 mkdir -p "$config_dir"
-python3 - "$leveldb_dir" <<'PY' && : >"$sentinel"
+python3 - "$leveldb_dir" "$@" <<'PY' && { [ $# -gt 0 ] || : >"$sentinel"; }
 import glob, os, struct, sys
 
 db_dir = sys.argv[1]
@@ -131,7 +132,9 @@ if os.path.isfile(manifest_path):
             else:
                 break
 
-speech = "openwhispr-ribbon-1"
+# Parakeet TDT v3, not Ribbon 1: Ribbon 1's CoreML build drops whole stretches of speech (often everything after
+# the first pause), the stock model keeps them
+speech = "parakeet-tdt-0.6b-v3"
 settings = {
     "notifyMeetingDetection": "false",
     "meetingProcessDetection": "false",
@@ -169,6 +172,8 @@ settings = {
     "keepTranscriptionInClipboard": "true",
     "customDictionary": '["OpenWhispr","dotfiles","syncthing","agent-runner","omarchy","hypr-mac","yabai","Karabiner"]',
 }
+if len(sys.argv) > 2:
+    settings = dict(arg.split("=", 1) for arg in sys.argv[2:])
 entries = [(b"_file://\x00\x01" + k.encode(), None if v is None else b"\x01" + v.encode()) for k, v in settings.items()]
 if fresh:
     entries.insert(0, (b"VERSION", b"1"))
