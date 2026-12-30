@@ -60,7 +60,7 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "Moonlight: left Ctrl (and Caps Lock) sent as right Ctrl",
+                        "description": "Moonlight and lumen: left Ctrl (and Caps Lock) sent as right Ctrl",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -81,7 +81,8 @@
                                     {
                                         "type": "frontmost_application_if",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -775,7 +776,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -816,7 +818,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -858,7 +861,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -900,7 +904,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -943,7 +948,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -986,7 +992,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1028,7 +1035,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1070,7 +1078,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1112,7 +1121,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1154,7 +1164,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1196,7 +1207,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1238,7 +1250,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1280,7 +1293,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1327,7 +1341,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1374,7 +1389,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1416,7 +1432,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1457,7 +1474,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1498,7 +1516,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1540,7 +1559,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1582,7 +1602,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1625,7 +1646,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1668,7 +1690,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1709,7 +1732,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1767,7 +1791,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1809,7 +1834,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1851,7 +1877,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1893,7 +1920,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1935,7 +1963,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -1976,7 +2005,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2017,7 +2047,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2058,7 +2089,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2098,7 +2130,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2139,7 +2172,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2181,7 +2215,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2222,7 +2257,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2263,7 +2299,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2305,7 +2342,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2346,7 +2384,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2386,7 +2425,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2427,7 +2467,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2468,7 +2509,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2509,7 +2551,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2552,7 +2595,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2599,7 +2643,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2649,7 +2694,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2700,7 +2746,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2752,7 +2799,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2804,7 +2852,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2856,7 +2905,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2909,7 +2959,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -2963,7 +3014,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3016,7 +3068,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3068,7 +3121,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3121,7 +3175,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3175,7 +3230,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3223,7 +3279,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3265,7 +3322,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3306,7 +3364,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3352,7 +3411,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3405,7 +3465,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3453,7 +3514,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3495,7 +3557,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3538,7 +3601,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3580,7 +3644,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3621,7 +3686,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3663,7 +3729,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3705,7 +3772,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3747,7 +3815,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3793,7 +3862,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3823,7 +3893,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3853,7 +3924,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3906,7 +3978,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -3959,7 +4032,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4011,7 +4085,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4057,7 +4132,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4098,7 +4174,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4144,7 +4221,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4194,7 +4272,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4244,7 +4323,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4294,7 +4374,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4344,7 +4425,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4394,7 +4476,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4444,7 +4527,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4494,7 +4578,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4540,7 +4625,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4582,7 +4668,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4624,7 +4711,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4666,7 +4754,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4708,7 +4797,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4750,7 +4840,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4792,7 +4883,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4834,7 +4926,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4875,7 +4968,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4915,7 +5009,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4956,7 +5051,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -4998,7 +5094,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5039,7 +5136,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5079,7 +5177,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5119,7 +5218,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5159,7 +5259,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5199,7 +5300,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5239,7 +5341,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5279,7 +5382,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5319,7 +5423,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5359,7 +5464,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5399,7 +5505,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5440,7 +5547,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5482,7 +5590,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5524,7 +5633,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5566,7 +5676,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5608,7 +5719,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5650,7 +5762,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5692,7 +5805,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5734,7 +5848,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5776,7 +5891,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5818,7 +5934,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5861,7 +5978,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5905,7 +6023,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5949,7 +6068,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -5993,7 +6113,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6037,7 +6158,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6081,7 +6203,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6125,7 +6248,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6169,7 +6293,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6213,7 +6338,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6257,7 +6383,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6300,7 +6427,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6343,7 +6471,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6387,7 +6516,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6431,7 +6561,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6475,7 +6606,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6519,7 +6651,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6563,7 +6696,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6607,7 +6741,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6651,7 +6786,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6694,7 +6830,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6720,7 +6857,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6746,7 +6884,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6790,7 +6929,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6834,7 +6974,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6878,7 +7019,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6924,7 +7066,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -6969,7 +7112,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7011,7 +7155,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7057,7 +7202,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7102,7 +7248,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7143,7 +7290,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7185,7 +7333,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7227,7 +7376,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7270,7 +7420,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7312,7 +7463,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7353,7 +7505,8 @@
                                     {
                                         "type": "frontmost_application_unless",
                                         "bundle_identifiers": [
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7521,7 +7674,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7548,7 +7702,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7578,7 +7733,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -7605,7 +7761,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ]
                                     }
                                 ]
@@ -8401,7 +8558,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8440,7 +8598,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
-                                            "^com\\.hnc\\.Discord$"
+                                            "^com\\.hnc\\.Discord$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8484,7 +8643,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8525,7 +8685,8 @@
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
                                             "^md\\.obsidian$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8565,7 +8726,8 @@
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8604,7 +8766,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
-                                            "^com\\.hnc\\.Discord$"
+                                            "^com\\.hnc\\.Discord$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8642,7 +8805,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8682,7 +8846,8 @@
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8722,7 +8887,8 @@
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8762,7 +8928,8 @@
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8803,7 +8970,8 @@
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
                                             "^md\\.obsidian$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8841,7 +9009,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8881,7 +9050,8 @@
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8921,7 +9091,8 @@
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8960,7 +9131,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
-                                            "^com\\.hnc\\.Discord$"
+                                            "^com\\.hnc\\.Discord$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -8998,7 +9170,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9038,7 +9211,8 @@
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^md\\.obsidian$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9076,7 +9250,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9114,7 +9289,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9155,7 +9331,8 @@
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
                                             "^md\\.obsidian$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9194,7 +9371,8 @@
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9234,7 +9412,8 @@
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9278,7 +9457,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9318,7 +9498,8 @@
                                             "^com\\.apple\\.Terminal$",
                                             "^com\\.moonlight-stream\\.Moonlight$",
                                             "^com\\.hnc\\.Discord$",
-                                            "^com\\.microsoft\\.VSCode$"
+                                            "^com\\.microsoft\\.VSCode$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9356,7 +9537,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9391,7 +9573,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9426,7 +9609,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9461,7 +9645,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9496,7 +9681,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9531,7 +9717,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9566,7 +9753,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9601,7 +9789,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9636,7 +9825,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9671,7 +9861,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9706,7 +9897,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9749,7 +9941,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9787,7 +9980,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9822,7 +10016,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9857,7 +10052,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9895,7 +10091,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9933,7 +10130,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -9968,7 +10166,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",
@@ -10003,7 +10202,8 @@
                                             "^com\\.mitchellh\\.ghostty$",
                                             "^net\\.kovidgoyal\\.kitty$",
                                             "^com\\.apple\\.Terminal$",
-                                            "^com\\.moonlight-stream\\.Moonlight$"
+                                            "^com\\.moonlight-stream\\.Moonlight$",
+                                            "^dev\\.lumen\\.desktop$"
                                         ],
                                         "file_paths": [
                                             "/bin/java$",

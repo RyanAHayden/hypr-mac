@@ -501,6 +501,11 @@ if $sip_off; then
 		tcc_grant "$sysdb" "kTCCService$svc" com.lwouis.alt-tab-macos /Applications/AltTab.app
 	done
 	tcc_grant "$sysdb" kTCCServiceAccessibility art.ginzburg.MiddleClick /Applications/MiddleClick.app
+	# lumen takes the system keys for the host (Cmd+Tab, Cmd+Q...); its ad hoc signature changes with every version, so
+	# re-run setup after updating it
+	if [ -d /Applications/lumen.app ]; then
+		tcc_grant "$sysdb" kTCCServiceAccessibility dev.lumen.desktop /Applications/lumen.app
+	fi
 	# Karabiner needs Input Monitoring or it never grabs the keyboard (no SUPER, caps lock stays caps lock)
 	tcc_grant "$sysdb" kTCCServiceListenEvent org.pqrs.Karabiner-Core-Service \
 		"/Library/Application Support/org.pqrs/Karabiner-Elements/Karabiner-Core-Service.app"

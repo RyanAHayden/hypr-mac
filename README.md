@@ -57,7 +57,7 @@ Modifiers are laid out like Linux, via Karabiner-Elements (`.config/karabiner/ka
 | Caps Lock | Ctrl | Same as Ctrl (SUPER+Caps Lock tapped, or SUPER+Ctrl, toggles real Caps Lock, e.g. to turn off a stuck light; held, it's still Ctrl for SUPER+Ctrl binds). macOS also maps it to Ctrl on the built-in keyboard (hidutil), so it stays Ctrl around sleep/wake while Karabiner has let go, and that keyboard's own caps lock flag is cleared (stuck on, it turned caps lock on at every sleep) |
 | Ctrl | Linux-style Ctrl | Ctrl+C/V/S/T/W/F/Z/1..0... = Cmd+... in GUI apps (not Ctrl+H: Cmd+H hides the app; in Obsidian Ctrl+D/U/R/H/L and in VS Code Ctrl+D/E/I/J/K/L/N/O/R/U/V/W/Y stay Ctrl for vim mode and pane switching; with Shift they're Cmd+Shift again in VS Code, e.g. Ctrl+Shift+D/E = debug/explorer, except Ctrl+Shift+H/J/K/L (resize) and Ctrl+Shift+G (Source Control) which stay Ctrl), Ctrl+arrows/Backspace = word jump/delete, Home/End = line start/end. Real Ctrl in kitty/Terminal (copy/paste there is Ctrl+Shift+C/V) and in games (anything run by `java` such as Minecraft, Steam and Epic games), so Ctrl-to-sprint can't Cmd+Q/Cmd+W them |
 | Option | Alt | Never bound alone, so nvim/tmux get Meta (M-h, M-1..9, M-Enter) from either side. Outside terminals Alt+[ / Alt+] are back/forward (Cmd+[ / ] do nothing) |
-| Cmd (either) | SUPER | All window manager binds (`bindings.conf`); in Moonlight only right Cmd, left Cmd is the host's Super. Unbound Cmd combos still reach apps: Cmd+C/V/X, Cmd+Q (Cmd+Tab is AltTab) |
+| Cmd (either) | SUPER | All window manager binds (`bindings.conf`); in Moonlight and lumen only right Cmd, left Cmd is the host's Super. Unbound Cmd combos still reach apps: Cmd+C/V/X, Cmd+Q (Cmd+Tab is AltTab) |
 | Fn+H/J/K/L | Arrows | Everywhere, Shift works for selecting |
 
 Finder keys follow Dolphin: Return opens, Fn+F2 renames (Return/Esc then finish, as after Ctrl+Shift+N new folder; a
@@ -284,6 +284,9 @@ Ctrl+X Ctrl+E opens the command line in nvim. Prompt is starship with the Linux 
   virtual display with the lid closed. Pinning it to the virtual display failed while mirrored. It keeps its Windows cursor (blanking it caused trouble);
   omarchy-desktop's and omarchy-corsairai's Sunshine (Desktop app prep command) stream a headless output sized to
   the client (dotfiles `bin/stream-display`), so the stream is this screen's 2560x1600.
+- lumen (`dev.lumen.desktop`) gets the same treatment as Moonlight in Karabiner, `binds-apply` and yabai: left Cmd is the
+  host's Super, right Cmd this Mac's binds, left Ctrl goes as right Ctrl, SUPER+drag reaches the host. Set Input grab to
+  Always in lumen and allow it under Accessibility. While it streams, `lumen-stream` runs `clip-sync` for its host.
 - Syncthing runs always (brew service) instead of being bound to a mount.
 - The nvim (LazyVim) config comes from its own repo, [nvim](https://github.com/RyanAHayden/nvim) (cloned to `~/nvim` and stowed into `~/.config/nvim`), shared with dotfiles. It uses the theme `theme` set (see Themes).
 - Zen comes from its own repo, [zen](https://github.com/RyanAHayden/zen) (cloned to `~/zen`), which dotfiles uses too, so prefs, mods, shortcuts and extensions match on both.

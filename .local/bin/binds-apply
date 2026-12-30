@@ -12,8 +12,8 @@
 # comma, or any Karabiner key_code. Commands run in sh with Homebrew on PATH. SUPER is either physical Cmd: each bind
 # gets a right Cmd twin (Karabiner's Linux-style ctrl shortcuts send right Cmd too, but rules don't see their own
 # output, so those never hit a bind); unbound combos still reach apps.
-# In Moonlight, left Cmd is the streamed desktop's Super: no SUPER bind fires on it, so every left Cmd combo goes to the
-# host (Moonlight's capturesyskeys, see setup.sh), and binds on Option without SUPER don't fire either. This Mac's SUPER
+# In Moonlight and lumen, left Cmd is the streamed desktop's Super: no SUPER bind fires on it, so every left Cmd combo goes to the
+# host (Moonlight's capturesyskeys, see setup.sh; lumen's Input grab: Always), and binds on Option without SUPER don't fire either. This Mac's SUPER
 # is right Cmd there (unbound right Cmd combos still reach the host as Super). Cmd+Tab is AltTab's own rule, above
 # this one, on either Cmd.
 export PATH="/opt/homebrew/bin:$PATH"
@@ -27,7 +27,7 @@ if ! rule=$(jq -Rn --arg path "$path" '
 	def to_mod: {super: "left_command", cmd: "left_command", shift: "left_shift", alt: "left_option", ctrl: "left_control"};
 	def names: {return: "return_or_enter", space: "spacebar", backspace: "delete_or_backspace", left: "left_arrow",
 		right: "right_arrow", up: "up_arrow", down: "down_arrow", minus: "hyphen", equal: "equal_sign"};
-	def moonlight($t): {type: "frontmost_application_\($t)", bundle_identifiers: ["^com\\.moonlight-stream\\.Moonlight$"]};
+	def moonlight($t): {type: "frontmost_application_\($t)", bundle_identifiers: ["^com\\.moonlight-stream\\.Moonlight$", "^dev\\.lumen\\.desktop$"]};
 	# "mods - key" -> {key_code, mods}; $table maps modifier names
 	def combo($table; $n):
 		(capture("^(?<m>.*?)\\s*-\\s*(?<k>[^ ]+)$") // error("line \($n): expected mods - key, got \"\(.)\""))
