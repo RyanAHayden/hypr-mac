@@ -550,7 +550,7 @@ LOCAL_TRANSCRIPTION_PROVIDER=nvidia
 PARAKEET_MODEL=parakeet-tdt-0.6b-v3
 DICTATION_LANGUAGE=auto
 CLEANUP_PROVIDER=local
-LOCAL_CLEANUP_MODEL=openwhispr-text-edit-2b-v1-q4_k_m
+LOCAL_CLEANUP_MODEL=openwhispr-text-edit-4b-v1-q4_k_m
 DICTATION_KEY=RightOption
 ACTIVATION_MODE=tap
 FLOATING_ICON_AUTO_HIDE=true
@@ -558,10 +558,10 @@ PANEL_START_POSITION=center
 START_MINIMIZED=true
 EOF
 fi
-# Parakeet v3 as the app's CoreML (Neural Engine) bundle + the 2B cleanup model, so the first dictation needs no
+# Parakeet v3 as the app's CoreML (Neural Engine) bundle + the 4B cleanup model, so the first dictation needs no
 # download (not Ribbon 1: its CoreML build drops whole stretches of speech)
-~/.local/bin/openwhispr-models parakeet-tdt-0.6b-v3 openwhispr-text-edit-2b-v1-q4_k_m ||
-	echo "  OpenWhispr: model download failed; run openwhispr-models parakeet-tdt-0.6b-v3 openwhispr-text-edit-2b-v1-q4_k_m"
+~/.local/bin/openwhispr-models parakeet-tdt-0.6b-v3 openwhispr-text-edit-4b-v1-q4_k_m ||
+	echo "  OpenWhispr: model download failed; run openwhispr-models parakeet-tdt-0.6b-v3 openwhispr-text-edit-4b-v1-q4_k_m"
 ~/.local/bin/openwhispr-seed || echo "  OpenWhispr was running: quit it and run openwhispr-seed"
 
 echo "==> services and login items"

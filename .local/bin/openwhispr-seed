@@ -160,7 +160,7 @@ settings = {
     "useCleanupModel": "true",
     "cleanupMode": "local",
     "cleanupProvider": "openwhispr-local",
-    "cleanupModel": "openwhispr-text-edit-2b-v1-q4_k_m",
+    "cleanupModel": "openwhispr-text-edit-4b-v1-q4_k_m",
     "useDictationAgent": "false",
     # Right Option on its own (tap: start, tap again: stop), like Right Alt in dotfiles
     "dictationKey": "RightOption",

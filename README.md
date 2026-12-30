@@ -153,7 +153,7 @@ Focused windows are fully opaque and unfocused ones fade (needs the scripting ad
 
 ### Dictation (OpenWhispr)
 
-Like dotfiles: OpenWhispr with a local speech model and OpenWhispr's 2B text-edit model to clean up the text, tap Right
+Like dotfiles: OpenWhispr with a local speech model and OpenWhispr's 4B text-edit model to clean up the text, tap Right
 Option to start and stop. The speech model is NVIDIA's Parakeet TDT v3 as the app's CoreML build, on the Neural Engine,
 not OpenWhispr's Ribbon 1 (dotfiles' model): Ribbon 1's CoreML build drops whole stretches of speech, often everything
 after the first pause. Setup installs the
