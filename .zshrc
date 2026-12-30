@@ -208,3 +208,6 @@ _ssh_interactive() {
 
 # machine-local overrides, not in the repo
 [[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# Unity CLI
+if [ -f "/Users/mba/.unity/env" ]; then . "/Users/mba/.unity/env"; fi
